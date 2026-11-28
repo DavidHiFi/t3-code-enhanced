@@ -1,0 +1,21 @@
+/* Pass 71 (2026-11-29): the chat scroller stays visible and clear of the replies in narrow chats.
+   When a side chat (/btw, /side) opens in the right panel, both chats get too narrow for the
+   scroller's own strip. T3 then marks the scroller data-persistent-gutter="false", hides it
+   until hovered, and leaves the dock at its usual 32px offset, which in the side chat sits on
+   top of the agent's replies (they start 48px in). In that state the scroller now stays shown
+   and its dock moves to the chat's left edge: the pill runs from 4px to 33px, clear of the
+   replies at 48px. Wide chats keep their own strip and are not touched.
+   Rollback: delete this file and reload T3. */
+@layer theme {
+
+html body [data-testid="timeline-minimap"][data-persistent-gutter="false"][data-persistent-gutter="false"] {
+	display: block !important;
+	opacity: 1 !important;
+}
+
+html body [data-testid="timeline-minimap"][data-persistent-gutter="false"] div.top-1\/2[style*="left:"] {
+	left: 12px !important;
+	width: 40px !important;
+}
+
+}
