@@ -1,0 +1,42 @@
+html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex] {
+	--t3-menu-edge: #45475a;
+	--t3-menu-hover-edge: linear-gradient(100deg, #89b4fa, #cba6f7);
+	--t24-frost: none !important;
+	--t24-frost-fill: #181825 !important;
+	border: 2px solid var(--t3-menu-edge) !important;
+	background: #181825 padding-box !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	box-shadow: 0 16px 40px -16px rgb(17 17 27 / .92) !important;
+}
+
+html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex]:hover {
+	border-color: transparent !important;
+	background:
+		linear-gradient(#181825, #181825) padding-box,
+		var(--t3-menu-hover-edge) border-box !important;
+}
+
+html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex] > .t3gm-item {
+	border: 2px solid var(--t3-menu-edge) !important;
+	background: #181825 padding-box !important;
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex] > .t3gm-item + .t3gm-item {
+	margin-top: 3px;
+}
+
+html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex] > .t3gm-item:not([aria-disabled="true"]):is([data-active], :hover, :focus-visible) {
+	border-color: transparent !important;
+	background:
+		linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+		var(--t3-menu-hover-edge) border-box !important;
+}
+
+html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex] > .t3gm-item[data-destructive]:not([aria-disabled="true"]):is([data-active], :hover, :focus-visible) {
+	background:
+		linear-gradient(#29202d, #29202d) padding-box,
+		var(--t3-menu-hover-edge) border-box !important;
+}
