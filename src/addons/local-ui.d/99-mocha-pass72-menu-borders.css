@@ -40,3 +40,21 @@ html[data-window-material] .t3gm.dropdown-glass[role="menu"][tabindex] > .t3gm-i
 		linear-gradient(#29202d, #29202d) padding-box,
 		var(--t3-menu-hover-edge) border-box !important;
 }
+
+html.dark body [data-user-message-attribution="agent"] > .bg-message.bg-message.bg-message {
+	border: 2px solid #45475a !important;
+	background: #181825 padding-box !important;
+	box-shadow: none !important;
+}
+
+html.dark body [data-user-message-attribution="agent"] > .bg-message.bg-message.bg-message:is(:hover, :has(> button:focus-visible)) {
+	border-color: transparent !important;
+	background:
+		linear-gradient(#181825, #181825) padding-box,
+		linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+	box-shadow: 0 0 8px rgb(137 180 250 / .15) !important;
+}
+
+html.dark body [data-user-message-attribution="agent"] > .bg-message.bg-message.bg-message:hover::after {
+	content: none !important;
+}
