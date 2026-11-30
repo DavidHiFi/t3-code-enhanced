@@ -32,6 +32,9 @@ html.dark [data-node-view-wrapper] {
 	padding: 0 5px !important;
 	transition: var(--t6-ease) !important;
 }
+html.dark span[data-node-view-wrapper]:has([data-slot="context-chip"]) {
+	padding: 3px 8px !important;
+}
 html.dark [data-node-view-wrapper]:hover {
 	background-color: var(--t6-pill-hi) !important;
 	box-shadow: var(--t6-ring), var(--t6-glow) !important;
