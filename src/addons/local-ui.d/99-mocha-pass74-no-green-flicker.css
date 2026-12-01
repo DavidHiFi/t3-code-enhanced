@@ -1,0 +1,18 @@
+/* Pass 74 (2026-12-02): green patches and flickering boxes in the sidebar and chat panel.
+   Owner: "flickering boxes ... a weird green hue in the blurry material. Fix that for good."
+
+   Cause: pass 36 kept a backdrop saturate step (1.25 chat panel, 1.35 sidebar) on the two
+   window-sized panels. Behind them is only the Windows window material, which is the
+   wallpaper frosted. The saturate step pumped the wallpaper's colours up, so green parts of
+   the wallpaper came through as green patches. And as a window-sized backdrop layer over a
+   see-through window, Chromium redrew it in tiles while rows changed or scrolled, which
+   shows as boxes that flicker in and out.
+
+   Fix: no backdrop filter on those two panels at all. Their frost is the window material,
+   unchanged; their Mocha fill is unchanged. The small docks inside keep their own blur.
+   Rollback: delete this file and reload T3. */
+html[data-window-material][data-window-material][data-window-material][data-window-material][data-window-material] main[data-slot="sidebar-inset"][data-slot="sidebar-inset"][data-slot="sidebar-inset"][data-slot="sidebar-inset"][data-slot="sidebar-inset"],
+html[data-window-material][data-window-material][data-window-material][data-window-material][data-window-material] [data-slot="sidebar-container"] > [data-slot="sidebar-inner"][data-slot="sidebar-inner"][data-slot="sidebar-inner"][data-slot="sidebar-inner"][data-slot="sidebar-inner"] {
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+}
