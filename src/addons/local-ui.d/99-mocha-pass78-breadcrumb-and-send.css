@@ -1,0 +1,29 @@
+@layer theme {
+	html.dark nav[aria-label="Thread breadcrumb"] li[aria-current="page"] > [data-slot="badge"] {
+		border: 2px solid #45475a !important;
+		border-radius: 999px !important;
+		height: auto !important;
+		padding: 2px 7px !important;
+		background: #181825 padding-box !important;
+	}
+	html.dark nav[aria-label="Thread breadcrumb"] li[aria-current="page"] > [data-slot="badge"]:hover {
+		border-color: transparent !important;
+		background: linear-gradient(#242436, #242436) padding-box,
+			linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+		box-shadow: 0 0 8px rgb(137 180 250 / .2) !important;
+	}
+	html.dark body [data-chat-composer-surface] button.rounded-full.bg-message-action {
+		border: 2px solid transparent !important;
+		background: linear-gradient(var(--message-action), var(--message-action)) padding-box,
+			linear-gradient(#45475a, #45475a) border-box !important;
+		box-shadow: none !important;
+	}
+	html.dark body [data-chat-composer-surface] button.rounded-full.bg-message-action:is(:hover, :focus-visible):enabled {
+		background: linear-gradient(var(--message-action-hover), var(--message-action-hover)) padding-box,
+			linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+		box-shadow: 0 0 8px rgb(137 180 250 / .24) !important;
+	}
+	html.dark body [data-chat-composer-surface] button.rounded-full.bg-message-action::after {
+		content: none !important;
+	}
+}
