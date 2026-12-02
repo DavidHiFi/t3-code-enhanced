@@ -6,7 +6,7 @@
   /* Speed (2026-11-21): the usage root is the header itself. A div:has(> header) root made every
      text change anywhere in the app re-check this scope, about 65 ms per sidebar timer tick. */
   :scope {
-    --workspace-edge: rgb(108 112 134 / .58);
+    --workspace-edge: #45475A;
     --workspace-fill: rgb(24 24 37 / .7);
     --workspace-hover: #242436;
     --workspace-gradient: linear-gradient(100deg, #89b4fa, #cba6f7);

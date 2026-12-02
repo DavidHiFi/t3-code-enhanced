@@ -1,0 +1,317 @@
+/* Pass 76 (2026-12-02): zero-miss sweep after the owner's audit list.
+   Everything sits in @layer theme: a layered !important beats every unlayered one,
+   so these win over the older passes without a specificity race.
+   Rest edge everywhere: 2px #45475A. Hover: the same 2px as a blue-to-mauve gradient.
+   Rollback: delete this file and reload T3. */
+@layer theme {
+
+	/* 1. One rest edge colour. The old tokens were a see-through grey that read lighter on
+	      some fills than others. */
+	html:root:root {
+		--t15-edge: #45475A !important;
+		--t15-edge-hi: #45475A !important;
+		--chat-composer-outline: #45475A !important;
+	}
+	html [data-slot="composer-shell"]:not(:hover):not(:focus-within):not([data-t26h]) > [data-slot="composer-host"][data-slot="composer-host"]::after,
+	html [data-slot="composer-shell"]:not(:hover):not(:focus-within):not([data-t26h]) [data-chat-composer-main-surface][data-chat-composer-main-surface]::after {
+		--t25-ga: #45475A !important;
+		--t25-gb: #45475A !important;
+	}
+
+	/* 2. Chat title bar: no blur or colour lift (the green patches), and messages fade out
+	      before they reach the bar instead of running under its text. The scrollbar column
+	      stays unmasked. */
+	html header[data-chat-header][data-chat-header],
+	html header[data-chat-header][data-chat-header] *,
+	html [data-slot="sidebar-inner"] [data-sidebar-search-dock],
+	html [data-slot="sidebar-inner"] [data-slot="sidebar-footer"] {
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+	}
+	html [data-chat-column] .messages-timeline-scroll.messages-timeline-scroll.messages-timeline-scroll {
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent var(--workspace-topbar-height, 52px), #000 calc(var(--workspace-topbar-height, 52px) + 20px)), linear-gradient(#000, #000) !important;
+		mask-image: linear-gradient(to bottom, transparent 0, transparent var(--workspace-topbar-height, 52px), #000 calc(var(--workspace-topbar-height, 52px) + 20px)), linear-gradient(#000, #000) !important;
+		-webkit-mask-size: 100% 100%, var(--app-scrollbar-width, 10px) 100% !important;
+		mask-size: 100% 100%, var(--app-scrollbar-width, 10px) 100% !important;
+		-webkit-mask-position: 0 0, right top !important;
+		mask-position: 0 0, right top !important;
+		-webkit-mask-repeat: no-repeat !important;
+		mask-repeat: no-repeat !important;
+	}
+
+	/* 3. Tooltips: solid Mocha, one 2px edge, no glow, text with room. */
+	html [data-slot="tooltip-popup"][data-slot="tooltip-popup"],
+	html .t3m-tip {
+		background: #1E1E2E !important;
+		background-image: none !important;
+		border: 2px solid #45475A !important;
+		border-radius: 10px !important;
+		box-shadow: none !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		color: #cdd6f4 !important;
+		padding: 6px 10px !important;
+		line-height: 1.4 !important;
+		font-size: 12px !important;
+	}
+	html [data-slot="tooltip-popup"] [data-slot="tooltip-arrow"],
+	html [data-slot="tooltip-popup"] svg[class*="arrow"] {
+		display: none !important;
+	}
+
+	/* 4. Back and forward arrows: the house hover fill, not the light grey. */
+	html [data-t3local-titlenav] button:hover:not(:disabled),
+	html button:is([aria-label="Go back"], [aria-label="Go forward"])[data-slot][data-slot][data-slot]:is(:hover, :focus-visible):not(:disabled) {
+		background: #313244 !important;
+		background-image: none !important;
+		color: #cdd6f4 !important;
+	}
+
+	/* 5. Timeline: no hairlines inside edged cards (they ran into the gradient edge). */
+	html [data-timeline-root] :is(.border-b, .border-t).border-border\/60,
+	html [data-timeline-root] :is(.border-b, .border-t).border-border\/50,
+	html [data-timeline-root] :is(.border-b, .border-t).border-border\/40 {
+		border-top-color: transparent !important;
+		border-bottom-color: transparent !important;
+	}
+
+	/* 6. "Superseded attempt" row: 8px from the pill above, the house pill edge, and no
+	      stale hover (fill and edge switch together). */
+	html [data-timeline-root] button[data-superseded-attempt-id][data-superseded-attempt-id] {
+		margin-top: 8px !important;
+		border: 2px solid transparent !important;
+		border-radius: 10px !important;
+		background: linear-gradient(#1E1E2E, #1E1E2E) padding-box, linear-gradient(#45475A, #45475A) border-box !important;
+		box-shadow: none !important;
+		transition: none !important;
+	}
+	html [data-timeline-root] button[data-superseded-attempt-id][data-superseded-attempt-id]:hover {
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+	}
+
+	/* 7. "Open thread" and other inline buttons in the timeline: text fits the bubble. */
+	html [data-timeline-root] [data-slot="inline-button"][data-slot="inline-button"] {
+		display: inline-flex !important;
+		align-items: center !important;
+		gap: 4px !important;
+		padding: 2px 10px !important;
+		line-height: 1.4 !important;
+		min-height: 22px !important;
+		height: auto !important;
+		border: 2px solid transparent !important;
+		border-radius: 999px !important;
+		background: linear-gradient(#1E1E2E, #1E1E2E) padding-box, linear-gradient(#45475A, #45475A) border-box !important;
+		box-shadow: none !important;
+		white-space: nowrap !important;
+	}
+	html [data-timeline-root] [data-slot="inline-button"][data-slot="inline-button"]:hover {
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+	}
+
+	/* 8. Usage page environments menu: the status ("Ready") as a proper chip. */
+	html [data-slot="menu-checkbox-item"] span.shrink-0.text-xs.text-muted-foreground {
+		display: inline-flex !important;
+		align-items: center !important;
+		padding: 1px 8px !important;
+		line-height: 1.4 !important;
+		border: 2px solid #45475A !important;
+		border-radius: 999px !important;
+		background: #1E1E2E !important;
+		box-shadow: none !important;
+	}
+
+	/* 9. Menu items: every inner layer follows the item's rounded corners
+	      ("All environments" was rounded outside, square inside). */
+	html :is([data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-item"], [data-slot="select-item"], [data-slot="combobox-item"]) {
+		border-radius: 8px !important;
+	}
+	html :is([data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-item"], [data-slot="select-item"], [data-slot="combobox-item"]) > *,
+	html :is([data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-item"], [data-slot="select-item"], [data-slot="combobox-item"])::before,
+	html :is([data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-item"], [data-slot="select-item"], [data-slot="combobox-item"])::after {
+		border-radius: inherit !important;
+	}
+
+	/* 10. Settings cards (Dictionary and friends): solid mantle, no glow, the gradient
+	       edge only on hover. */
+	html [data-slot="settings-group"][data-slot="settings-group"] {
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(#45475A, #45475A) border-box !important;
+		border: 2px solid transparent !important;
+		box-shadow: none !important;
+		filter: none !important;
+	}
+	html [data-slot="settings-group"][data-slot="settings-group"]:hover {
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+		box-shadow: none !important;
+	}
+	html [data-slot="settings-group"][data-slot="settings-group"]::before,
+	html [data-slot="settings-group"][data-slot="settings-group"]::after {
+		box-shadow: none !important;
+		filter: none !important;
+	}
+
+	/* 11. Dialogs (Delete thread and the rest): solid Mocha, no halo on hover, footer the same
+	       fill with no line. The edge itself is pass 35's ring (now the house #45475A at rest,
+	       the gradient on hover), so nothing here draws a second one. */
+	html :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"])[data-slot][data-slot][data-slot][data-slot] {
+		background-color: #1E1E2E !important;
+		background-image: none !important;
+		box-shadow: 0 12px 32px rgb(17 17 27 / 0.55) !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		outline: none !important;
+	}
+	html :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"])[data-slot][data-slot][data-slot][data-slot]:hover {
+		box-shadow: 0 12px 32px rgb(17 17 27 / 0.55) !important;
+	}
+	html :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"])[data-slot][data-slot][data-slot][data-slot]::before {
+		box-shadow: none !important;
+		background: none !important;
+		border-color: transparent !important;
+	}
+	html :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"])[data-slot] {
+		background: transparent !important;
+		border-top-color: transparent !important;
+		border-top-width: 0 !important;
+		padding-top: 4px !important;
+	}
+	html :is([data-slot="alert-dialog-backdrop"], [data-slot="dialog-backdrop"])[data-slot] {
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		background: rgb(17 17 27 / 0.55) !important;
+	}
+	/* Footer buttons: base fill at rest, surface0 on hover, no glow. Destructive ones read
+	   red by their text, not a pink slab. Their edge is pass 35's ring. */
+	html :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) [data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"] {
+		background-color: #1E1E2E !important;
+		background-image: none !important;
+		color: #cdd6f4 !important;
+		border-radius: 10px !important;
+		box-shadow: none !important;
+	}
+	html :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) [data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"]:is(:hover:not(:disabled), :focus-visible) {
+		background-color: #313244 !important;
+		box-shadow: none !important;
+	}
+	html :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) [data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"]:is(.bg-destructive, .bg-destructive\/90, .bg-destructive\/80) {
+		color: #f38ba8 !important;
+		--p35-a: #45475A;
+		--p35-b: #45475A;
+	}
+	html :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) [data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"][data-slot="button"]:is(.bg-destructive, .bg-destructive\/90, .bg-destructive\/80):is(:hover:not(:disabled), :focus-visible) {
+		--p35-a: #89b4fa;
+		--p35-b: #cba6f7;
+	}
+
+	/* 12. Thread details panel: the drag grip sits outside the row's edge instead of
+	       on it, and the branch picker has one edge, not two. */
+	html button:has(> svg.lucide-grip-vertical):not([aria-roledescription="sortable"]):not([data-drag-handle]) {
+		width: 10px !important;
+		min-width: 10px !important;
+		height: 20px !important;
+		min-height: 20px !important;
+		padding: 0 !important;
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+	html button:has(> svg.lucide-grip-vertical) > svg.lucide-grip-vertical {
+		width: 10px !important;
+		height: 14px !important;
+	}
+	html button:has(> svg.lucide-git-branch) :is([data-slot="select-value"], [data-slot="select-icon"], span) {
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+
+	/* 13. Right panel tabs ("Homelab") and the + button: house fill and rest edge,
+	       gradient on hover. */
+	html [data-right-panel-tabbar] div.group\/tab[class] {
+		background: #1E1E2E !important;
+		box-shadow: inset 0 0 0 2px #45475A !important;
+		border-radius: 8px !important;
+	}
+	html [data-right-panel-tabbar] div.group\/tab[class]:hover {
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+		border: 2px solid transparent !important;
+		box-shadow: none !important;
+	}
+	html [data-right-panel-tabbar] div.group\/tab[class]:not(:hover) {
+		border: 2px solid transparent !important;
+		background: linear-gradient(#1E1E2E, #1E1E2E) padding-box, linear-gradient(#45475A, #45475A) border-box !important;
+		box-shadow: none !important;
+	}
+	html [data-right-panel-tabbar] button[aria-label="Add panel surface"][aria-label] {
+		border: 2px solid transparent !important;
+		border-radius: 8px !important;
+		background: linear-gradient(#1E1E2E, #1E1E2E) padding-box, linear-gradient(#45475A, #45475A) border-box !important;
+		box-shadow: none !important;
+	}
+	html [data-right-panel-tabbar] button[aria-label="Add panel surface"][aria-label]:hover {
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+	}
+
+	/* 14. Pop-up menus are solid (no see-through), ticked rows sit on the base fill and the
+	       highlighted row takes the house hover fill. Their edges stay pass 31b's rings. */
+	html :is([data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="popover-popup"], [data-slot="combobox-popup"], .dropdown-glass)[class] {
+		background-color: #181825 !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+	}
+	html :is([data-slot="select-item"], [data-slot="combobox-item"], [data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-item"])[data-slot][data-slot][data-slot][data-slot][data-slot]:is([data-selected], [data-checked]) {
+		background-color: #1E1E2E !important;
+	}
+	html :is([data-slot="select-item"], [data-slot="combobox-item"], [data-slot="command-item"], [data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-item"], [data-slot="menu-sub-trigger"])[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]:is(:hover, [data-highlighted], [data-popup-open]) {
+		background-color: #313244 !important;
+		background-image: none !important;
+	}
+
+	/* 15. Lines between settings rows stop short of the card edge (never run into the
+	       gradient ring), and text boxes lose the resize grip that sat on their border.
+	       The boxes already grow with their text. */
+	html [data-slot="settings-group"] [class*="group/settings-row"][class][class] {
+		border-top-color: transparent !important;
+		background-image: linear-gradient(#45475A, #45475A) !important;
+		background-size: calc(100% - 32px) 1px !important;
+		background-position: 50% 0 !important;
+		background-repeat: no-repeat !important;
+		background-origin: border-box !important;
+	}
+	html [data-slot="settings-group"] [class*="group/settings-row"][class][class]:first-child {
+		background-image: none !important;
+	}
+	html textarea[class] {
+		resize: none !important;
+	}
+
+	/* 16. Sidebar provider icons sat stacked on each other with a circle cut out, so faded
+	       half-icons peeked out beside the badge. They now sit side by side, whole. */
+	html span.relative.isolate.z-30.inline-flex.-mr-1\.5[class] {
+		margin-right: 3px !important;
+		-webkit-mask-image: none !important;
+		mask-image: none !important;
+	}
+
+	/* 17. Thread details: the block drag grip was 24px wide and started 8px outside its
+	       block, so it sat on the panel edge and on the row icon. It is now 10px wide and
+	       centred in the gap between the edge and the icon. */
+	html [class*="group/block"] > button[aria-roledescription="sortable"][class][class] {
+		width: 10px !important;
+		min-width: 10px !important;
+		inset-inline-start: -5px !important;
+		top: 4px !important;
+		padding: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+	/* Blocks that sit flush with the panel edge (lineage, context window) keep the grip
+	   inside, in their own left padding. */
+	html [data-thread-details-unit] > [class*="group/block"] > button[aria-roledescription="sortable"][class][class] {
+		inset-inline-start: 5px !important;
+		top: 10px !important;
+	}
+	html [class*="group/block"] > button[aria-roledescription="sortable"] > svg {
+		width: 10px !important;
+		height: 14px !important;
+	}
+}

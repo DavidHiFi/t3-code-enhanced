@@ -176,8 +176,8 @@ html :is(
 	[data-slot="popover-viewport"] [data-composer-permissions-trigger],
 	[data-model-picker-content] > div:not([data-model-picker-sidebar]) > div:first-child > div:is(.\*\:data-slot\:has-\[\~\[data-slot\]\]\:border-b-0,.\*\:not-first\:border-border\/50,.\*\:not-last\:border-b-0,.\@min-\[48rem\]\/providers\:border-b-0,.\[\&_tr\]\:border-b,.\[\.border-b\]\:pb-\[calc\(--spacing\(3\)-1px\)\],.\[\:hover\,\[data-pressed\]\]\:border-border,.border-b,.border-b-2,.border-background,.border-be,.border-blue-500\/70,.border-border,.border-border\/30,.border-border\/40,.border-border\/45,.border-border\/50,.border-border\/60,.border-border\/65,.border-border\/70,.border-border\/80,.border-box,.border-bs,.hover\:border-border,.hover\:border-border\/70,.in-data-\[preview-panel-mode\=inline\]\:border-b-transparent,.last\:border-b-0,.max-sm\:border-b-0,.not-last\:border-b)
 )::after {
-	--p29b-a: rgb(108 112 134 / .4);
-	--p29b-b: rgb(108 112 134 / .4);
+	--p29b-a: #45475A;
+	--p29b-b: #45475A;
 }
 /* dock frames sit above anything scrolled to the dock's edge */
 html :is([data-model-picker-sidebar], [data-model-picker-content] > div:is(.bg-muted\/40,.hover\:bg-muted\/40), [data-model-picker-effort])::after {

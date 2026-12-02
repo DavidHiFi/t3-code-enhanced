@@ -34,7 +34,7 @@ html body #root header[data-chat-header][data-chat-header][data-chat-header] {
 	background: rgb(30 30 46 / 0.8) !important;
 	-webkit-backdrop-filter: blur(28px) saturate(1.2) !important;
 	backdrop-filter: blur(28px) saturate(1.2) !important;
-	border: 2px solid rgb(108 112 134 / 0.58) !important;
+	border: 2px solid #45475A !important;
 	box-shadow: 0 6px 18px -8px rgb(17 17 27 / 0.7), 0 0 #0000 !important;
 }
 html body #root header[data-chat-header][data-chat-header][data-chat-header]::before {
@@ -64,7 +64,7 @@ html div[data-open][data-nested]:has(nav[data-workspace-area="settings-nav"]),
 html nav[data-workspace-area="settings-nav"],
 html nav[data-workspace-area="settings-nav"] ~ * header,
 html div[data-thread-details-card] section {
-	border-color: rgb(108 112 134 / 0.58) !important;
+	border-color: #45475A !important;
 }
 /* 2026-11-14, 11:18 am (owner: "you fucked up the borders"): the composer's button row drew a
    second, brighter box inside the composer's own frame. The row sits flat inside the one dock. */

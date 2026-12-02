@@ -21,7 +21,7 @@ html body section[data-thread-queue] > div > button[data-slot="inline-button"] {
 	margin-top: 4px !important;
 	border-radius: 8px !important;
 	background-color: rgb(17 17 27 / .6) !important;
-	box-shadow: inset 0 0 0 2px rgb(108 112 134 / .55) !important;
+	box-shadow: inset 0 0 0 2px #45475A !important;
 	color: #bac2de !important;
 	text-decoration: none !important;
 	line-height: 1 !important;

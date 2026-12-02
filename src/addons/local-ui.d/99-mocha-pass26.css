@@ -124,8 +124,8 @@ html [data-slot="composer-shell"] > [data-slot="composer-host"][data-slot="compo
 	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
 	-webkit-mask-composite: xor !important;
 	mask-composite: exclude !important;
-	--t25-ga: rgb(108 112 134 / 0.55);
-	--t25-gb: rgb(108 112 134 / 0.55);
+	--t25-ga: #45475A;
+	--t25-gb: #45475A;
 	transition: --t25-ga 0.22s ease, --t25-gb 0.22s ease !important;
 }
 html [data-slot="composer-shell"]:is(:hover, :focus-within, [data-t26h]) > [data-slot="composer-host"][data-slot="composer-host"]::after {
@@ -149,8 +149,8 @@ html[data-window-material] [data-slot="composer-shell"]:has([data-composer-banne
 	-webkit-mask-composite: xor !important;
 	mask-composite: exclude !important;
 	pointer-events: none !important;
-	--t25-ga: rgb(108 112 134 / 0.55);
-	--t25-gb: rgb(108 112 134 / 0.55);
+	--t25-ga: #45475A;
+	--t25-gb: #45475A;
 	transition: --t25-ga 0.22s ease, --t25-gb 0.22s ease !important;
 }
 html[data-window-material] [data-slot="composer-shell"]:has([data-composer-banner-surface="attached"]) [data-chat-composer-main-surface][data-chat-composer-main-surface]:is(:hover, :focus-within, [data-t26h])::after {
@@ -192,7 +192,7 @@ html [data-slot="sidebar-inner"] [data-slot="sidebar-footer"] div.h-8.bg-sidebar
 	transition: background-color 0.18s ease !important;
 }
 html [data-slot="sidebar-inner"] [data-slot="sidebar-footer"] div.h-8.bg-sidebar-control-surface.bg-sidebar-control-surface:not([class*="ring-"]) {
-	box-shadow: inset 0 0 0 2px var(--t15-edge, rgb(108 112 134 / 0.4)) !important;
+	box-shadow: inset 0 0 0 2px var(--t15-edge, #45475A) !important;
 }
 html [data-slot="sidebar-inner"] [data-slot="sidebar-footer"] div.h-8.bg-sidebar-control-surface.bg-sidebar-control-surface:has(> button.absolute:hover) {
 	background-color: rgb(17 17 27 / 0.7) !important;

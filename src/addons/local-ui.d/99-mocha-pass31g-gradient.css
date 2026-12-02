@@ -102,8 +102,8 @@ html body [data-thread-details-card] [data-thread-panel-run-context] span[data-c
 	-webkit-mask-composite: xor !important;
 	mask-composite: exclude !important;
 	pointer-events: none !important;
-	--p31g-a: rgb(108 112 134 / 0.4);
-	--p31g-b: rgb(108 112 134 / 0.4);
+	--p31g-a: #45475A;
+	--p31g-b: #45475A;
 	transition: --p31g-a 0.22s ease, --p31g-b 0.22s ease !important;
 }
 html body [data-thread-details-card] [data-thread-panel-run-context] span[data-composer-context-control]:is(:hover, [data-p31g-hover])::after {

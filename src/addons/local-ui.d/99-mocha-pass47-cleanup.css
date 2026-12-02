@@ -26,13 +26,13 @@ html .cl-userButtonPopoverCard {
 /* account menu: one divider under the name, one above the footer, none between the two actions */
 html .cl-userButtonPopoverActions {
 	border: 0 !important;
-	border-top: 1px solid rgb(108 112 134 / .4) !important;
+	border-top: 1px solid #45475A !important;
 	padding: 4px 6px !important;
 }
 html :is(.cl-navbarButton[data-active="true"], .cl-navbarButton.cl-active) {
 	background: rgb(24 24 37 / .5) !important;
-	--p47-a: rgb(108 112 134 / .4);
-	--p47-b: rgb(108 112 134 / .4);
+	--p47-a: #45475A;
+	--p47-b: #45475A;
 }
 
 /* ---------- 4. sidebar search row: one dock, one edge ---------- */
@@ -44,7 +44,7 @@ html [data-slot="sidebar-inner"] div.flex.items-center.gap-1:has(> div [aria-lab
 	box-shadow: none !important;
 }
 html [data-slot="sidebar-inner"] div.flex.items-center.gap-1:has(> div [aria-label="Search threads"]) > div.flex.shrink-0.items-center {
-	border-left: 1px solid rgb(108 112 134 / .4) !important;
+	border-left: 1px solid #45475A !important;
 	border-radius: 0 !important;
 	padding-left: 4px !important;
 }

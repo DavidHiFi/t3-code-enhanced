@@ -22,7 +22,7 @@ html.dark [data-composer-banner-surface][data-composer-banner-surface] {
 	--chat-composer-glass-surface: #181825 !important;
 	--chat-composer-attached-surface: #181825 !important;
 	--glass-opacity: 70% !important;
-	--chat-composer-outline: rgb(108 112 134 / 0.55) !important;
+	--chat-composer-outline: #45475A !important;
 	--chat-composer-attached-outline: rgb(108 112 134 / 0.45) !important;
 	--chat-composer-highlight: rgb(180 190 254 / 0.08) !important;
 }
@@ -131,7 +131,7 @@ html[data-window-material] :is(.dropdown-glass, .dialog-glass, .alert-glass) {
 	background-color: rgb(17 17 27 / 0.38) !important;
 }
 :is(.dropdown-glass, .dialog-glass, .alert-glass, [data-slot$="popup"]) :is(.\*\:not-first\:border-border\/50,.\[\:hover\,\[data-pressed\]\]\:border-border,.border-border,.border-border\/30,.border-border\/40,.border-border\/45,.border-border\/50,.border-border\/60,.border-border\/65,.border-border\/70,.border-border\/80,.hover\:border-border,.hover\:border-border\/70) {
-	border-color: rgb(108 112 134 / 0.4) !important;
+	border-color: #45475A !important;
 }
 :is(.dropdown-glass, .dialog-glass, .alert-glass, [data-slot$="popup"]) input {
 	background-color: rgb(17 17 27 / 0.45) !important;

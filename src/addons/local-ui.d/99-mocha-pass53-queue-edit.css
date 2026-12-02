@@ -16,7 +16,7 @@ html section[data-thread-queue] li[aria-label^="Queued message"] .border-dashed.
 	position: relative !important;
 	border-style: solid !important;
 	border-width: 2px !important;
-	border-color: rgb(108 112 134 / .55) !important;
+	border-color: #45475A !important;
 	border-radius: 16px !important;
 	color: #cdd6f4 !important;
 	box-shadow: 0 8px 24px -12px rgb(17 17 27 / .7) !important;
@@ -44,7 +44,7 @@ html section[data-thread-queue] li[aria-label^="Queued message"]:is(:hover, [ari
 }
 /* image tiles inside the card */
 html section[data-thread-queue] .border-dashed.rounded-2xl button.size-8 {
-	border-color: rgb(108 112 134 / .55) !important;
+	border-color: #45475A !important;
 	background-color: rgb(17 17 27 / .6) !important;
 }
 
@@ -54,7 +54,7 @@ html section[data-thread-queue] li[aria-label^="Queued message"] button[data-slo
 	min-height: 24px !important;
 	border-radius: 8px !important;
 	background-color: rgb(17 17 27 / .6) !important;
-	box-shadow: inset 0 0 0 2px rgb(108 112 134 / .55) !important;
+	box-shadow: inset 0 0 0 2px #45475A !important;
 	color: #bac2de !important;
 }
 html section[data-thread-queue] li[aria-label^="Queued message"] button[data-slot="button"]:not([class*="icon-"]):not([aria-label]) {
@@ -85,5 +85,5 @@ html [data-chat-composer-surface] button:is([type="submit"],.isolate.rounded-ful
 html [data-chat-composer-surface] button:is([type="submit"],.isolate.rounded-full):is(.bg-message-action,.hover\:bg-message-action-hover):disabled {
 	background-color: rgb(17 17 27 / .6) !important;
 	color: #6c7086 !important;
-	box-shadow: inset 0 0 0 2px rgb(108 112 134 / .55) !important;
+	box-shadow: inset 0 0 0 2px #45475A !important;
 }

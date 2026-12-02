@@ -35,8 +35,8 @@
 		border: 0 !important;
 		border-radius: 8px !important;
 		box-shadow: none !important;
-		--p31f-a: var(--t15-edge, rgb(108 112 134 / .4));
-		--p31f-b: var(--t15-edge, rgb(108 112 134 / .4));
+		--p31f-a: var(--t15-edge, #45475A);
+		--p31f-b: var(--t15-edge, #45475A);
 		transition: background-color .18s ease, --p31f-a .18s ease, --p31f-b .18s ease !important;
 	}
 	html [data-chat-thread-status-line][data-chat-thread-status-line]:is(:hover, [data-p31f-hover]) {
@@ -74,8 +74,8 @@
 		border: 2px solid transparent !important;
 		background-clip: border-box !important;
 		box-shadow: 0 16px 40px -16px rgb(17 17 27 / .92) !important;
-		--p31f-a: rgb(108 112 134 / .55);
-		--p31f-b: rgb(108 112 134 / .55);
+		--p31f-a: #45475A;
+		--p31f-b: #45475A;
 		transition-property: transform, opacity, height, scale, box-shadow, --p31f-a, --p31f-b !important;
 	}
 	html :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass:is(:hover, [data-p31f-hover]) {

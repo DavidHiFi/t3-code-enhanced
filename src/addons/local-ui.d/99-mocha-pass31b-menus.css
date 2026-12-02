@@ -46,8 +46,8 @@
 	):not([data-chat-composer-floating-layer]):not(:is(.\[\&\+\[data-slot\=composer-banner-attachment\]_\[data-composer-banner-surface\=attached\]\]\:before\:rounded-none,.\[\&\>\[data-slot\=settings-row\]\]\:rounded-none,.\[\&_\[data-slot\=settings-row\]\]\:rounded-none,.data-panel-open\:rounded-none,.in-\[\.range-middle\]\:rounded-none,.max-sm\:rounded-none,.rounded-none)) {
 		border: 0 !important;
 		box-shadow: 0 16px 40px -16px rgb(17 17 27 / .92) !important;
-		--p31b-a: rgb(108 112 134 / .55);
-		--p31b-b: rgb(108 112 134 / .55);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 	}
 	html [data-slot="select-popup"] { position: relative !important; }
 	html :is(
@@ -108,8 +108,8 @@
 		[data-slot="menu-radio-item"][data-checked]
 	):not(:is([data-model-picker-content], [data-composer-command-drawer], [data-chat-composer-floating-layer], [data-preview-panel-mode]) *) {
 		background-color: rgb(24 24 37 / .5) !important;
-		--p31b-a: rgb(108 112 134 / .4);
-		--p31b-b: rgb(108 112 134 / .4);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 	}
 	/* hover / keyboard highlight / open submenu: dark fill, blue to mauve frame */
 	html :is(
@@ -167,8 +167,8 @@
 		border-radius: 10px !important;
 		background: rgb(24 24 37 / .4) !important;
 		box-shadow: none !important;
-		--p31b-a: rgb(108 112 134 / .4);
-		--p31b-b: rgb(108 112 134 / .4);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 		transition: background-color .22s ease, color .22s ease, --p31b-a .22s ease, --p31b-b .22s ease !important;
 	}
 	html [data-app-modal][aria-label="Settings"] button.hover\:bg-muted\/25.py-3.gap-3:not([data-slot]):is(:hover, :focus-visible, [data-p31b-hover]) {
@@ -188,8 +188,8 @@
 		border-radius: 8px !important;
 		background: var(--t15-dock-in, rgb(17 17 27 / .44)) !important;
 		box-shadow: none !important;
-		--p31b-a: rgb(108 112 134 / .4);
-		--p31b-b: rgb(108 112 134 / .4);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 		transition: background-color .18s ease, --p31b-a .18s ease, --p31b-b .18s ease !important;
 	}
 	html .dropdown-glass div[role="button"][aria-expanded].group.hover\:bg-muted\/40:is(:hover, :focus-visible, [data-p31b-hover]) {
@@ -201,8 +201,8 @@
 	html .dropdown-glass:has(> * [data-slot="toast-description"]):not(:is(.\[\&\+\[data-slot\=composer-banner-attachment\]_\[data-composer-banner-surface\=attached\]\]\:before\:rounded-none,.\[\&\>\[data-slot\=settings-row\]\]\:rounded-none,.\[\&_\[data-slot\=settings-row\]\]\:rounded-none,.data-panel-open\:rounded-none,.in-\[\.range-middle\]\:rounded-none,.max-sm\:rounded-none,.rounded-none)) {
 		border: 0 !important;
 		box-shadow: 0 16px 40px -16px rgb(17 17 27 / .92) !important;
-		--p31b-a: rgb(108 112 134 / .55);
-		--p31b-b: rgb(108 112 134 / .55);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 	}
 	html .dropdown-glass:has(> * [data-slot="toast-description"]):not(:is(.\[\&\+\[data-slot\=composer-banner-attachment\]_\[data-composer-banner-surface\=attached\]\]\:before\:rounded-none,.\[\&\>\[data-slot\=settings-row\]\]\:rounded-none,.\[\&_\[data-slot\=settings-row\]\]\:rounded-none,.data-panel-open\:rounded-none,.in-\[\.range-middle\]\:rounded-none,.max-sm\:rounded-none,.rounded-none)):is(:hover, [data-p31b-hover]) {
 		--p31b-a: #89b4fa;

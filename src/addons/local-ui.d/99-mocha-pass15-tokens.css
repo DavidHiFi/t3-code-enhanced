@@ -32,8 +32,8 @@
 	--t15-text: #cdd6f4;
 	--t15-subtext: #a6adc8;
 	--t15-overlay: #6c7086;
-	--t15-edge: rgb(108 112 134 / 0.4);       /* overlay0 edge, resting */
-	--t15-edge-hi: rgb(108 112 134 / 0.55);
+	--t15-edge: #45475A;       /* overlay0 edge, resting */
+	--t15-edge-hi: #45475A;
 	--t15-ring: inset 0 0 0 2px rgb(137 180 250 / 0.75);
 	--t15-glow: 0 0 14px -3px rgb(137 180 250 / 0.5);
 	--t15-blur: blur(20px) saturate(1.25);

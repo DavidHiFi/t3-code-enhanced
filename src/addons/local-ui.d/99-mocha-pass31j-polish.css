@@ -79,8 +79,8 @@ html [data-slot="sidebar-inner"] [data-testid="sidebar-draft-row"]::after {
 	-webkit-mask-composite: xor !important;
 	mask-composite: exclude !important;
 	pointer-events: none !important;
-	--p31j-a: rgb(108 112 134 / 0.4);
-	--p31j-b: rgb(108 112 134 / 0.4);
+	--p31j-a: #45475A;
+	--p31j-b: #45475A;
 }
 html [data-slot="sidebar-inner"] [data-testid="sidebar-draft-row"]:is(:hover, :focus-visible)::after {
 	--p31j-a: #89b4fa;

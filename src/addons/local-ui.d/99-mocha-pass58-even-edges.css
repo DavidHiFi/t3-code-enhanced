@@ -22,11 +22,11 @@ html body .border:not(.rounded-full.absolute.pointer-events-none):not([data-them
 html body :is([data-panel-layout-controls], [data-workspace-titlebar-controls], [data-thread-queue]) button.border:not(:hover):not(:focus-visible):not([disabled]),
 html body [data-chat-composer-surface] button.border:is([aria-label="Attach files"], [aria-label="More composer controls"]):not(:hover):not(:focus-visible):not([disabled]),
 html body button.border.border.border[aria-label="Toggle main sidebar"][aria-label][aria-label][aria-label][data-slot]:not(:hover):not(:focus-visible):not([disabled]) {
-	border-color: rgb(108 112 134 / 0.4) !important;
+	border-color: #45475A !important;
 	box-shadow: none !important;
 }
 html body [data-thread-queue] button.border[data-slot="button"]:not([aria-label^="Remove"]):not(:hover):not(:focus-visible):not([disabled]) {
-	border-color: rgb(108 112 134 / 0.55) !important;
+	border-color: #45475A !important;
 }
 
 /* 5. Hover on those same buttons: the border went solid blue while a frame drew a second 2px ring
@@ -57,7 +57,7 @@ html body button.border.border.border:is([aria-label="Toggle main sidebar"], [ar
    In @layer theme, where pass 31d's rules sit. */
 @layer theme {
 	html body div[data-right-panel-tabbar] button.border.border[aria-label="Add panel surface"][aria-label]:not(:hover):not(:focus-visible):not([disabled]) {
-		border-color: rgb(108 112 134 / 0.4) !important;
+		border-color: #45475A !important;
 		box-shadow: none !important;
 	}
 	html body div[data-right-panel-tabbar] button.border.border[aria-label="Add panel surface"][aria-label]:is(:hover, :focus-visible) {

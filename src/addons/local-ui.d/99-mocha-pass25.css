@@ -117,7 +117,7 @@ html [data-chat-column] header[data-chat-header] + div .legend-list-content-cont
 /* 6. Secret request card: one quiet edge at rest, Mocha blue on hover and while typing,
       matching the "Save securely" button beside it. */
 html form:has(input[data-1p-ignore]) span[data-slot="input-control"][data-slot="input-control"] {
-	border: 2px solid var(--t15-edge-hi, rgb(108 112 134 / 0.55)) !important;
+	border: 2px solid var(--t15-edge-hi, #45475A) !important;
 	background-color: rgb(17 17 27 / 0.55) !important;
 	border-radius: 10px !important;
 	box-shadow: none !important;
@@ -144,7 +144,7 @@ html form:has(input[data-1p-ignore]) span[data-slot="input-control"] input {
 	outline: none !important;
 }
 html form:has(input[data-1p-ignore]) button[type="submit"][type="submit"] {
-	border: 2px solid var(--t15-edge-hi, rgb(108 112 134 / 0.55)) !important;
+	border: 2px solid var(--t15-edge-hi, #45475A) !important;
 	background-color: var(--t15-dock, rgb(24 24 37 / 0.9)) !important;
 	color: #cdd6f4 !important;
 	border-radius: 10px !important;

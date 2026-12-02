@@ -14,8 +14,8 @@
 		position: relative !important;
 		border: 0 !important;
 		box-shadow: 0 16px 40px -16px rgb(17 17 27 / .92) !important;
-		--p31b-a: rgb(108 112 134 / .55);
-		--p31b-b: rgb(108 112 134 / .55);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 		transition: --p31b-a .2s ease, --p31b-b .2s ease !important;
 	}
 	html [data-slot="popover-popup"]:has(ol[role="list"] > li:is(.\@min-\[32rem\]\/settings-row\:grid-cols-\[minmax\(0\,1fr\)_auto\],.grid-cols-\[minmax\(0\,1fr\)_auto\])):is(:hover, [data-p31b-hover]) {
@@ -46,8 +46,8 @@
 	}
 	html [data-slot="popover-popup"] ol[role="list"] > li:is(.\@min-\[32rem\]\/settings-row\:grid-cols-\[minmax\(0\,1fr\)_auto\],.grid-cols-\[minmax\(0\,1fr\)_auto\]):is(.\[\&\:\:-webkit-scrollbar-thumb\:hover\]\:bg-foreground\/28,.\[\&\:\:-webkit-scrollbar-thumb\]\:bg-foreground\/18,.\[\&\:is\(button\)\]\:hover\:bg-foreground\/5,.\[\&\[data-disabled\]\>\*\]\:after\:bg-foreground\/30,.\[\&\[data-highlighted\]\[data-selected\]\]\:bg-foreground\/\[0\.09\],.\[\&_\[data-slot\=kbd\]\]\:bg-foreground\/\[0\.08\],.after\:bg-foreground\/55,.bg-foreground\/10,.bg-foreground\/12,.bg-foreground\/15,.bg-foreground\/25,.bg-foreground\/3,.bg-foreground\/5,.bg-foreground\/60,.bg-foreground\/65,.bg-foreground\/70,.bg-foreground\/72,.bg-foreground\/75,.bg-foreground\/8,.bg-foreground\/80,.bg-foreground\/95,.bg-foreground\/\[0\.025\],.bg-foreground\/\[0\.06\],.bg-foreground\/\[0\.07\],.bg-foreground\/\[0\.08\],.dark\:has-autofill\:bg-foreground\/8,.data-checked\:bg-foreground\/\[0\.08\],.data-highlighted\:bg-foreground\/\[0\.09\],.data-popup-open\:bg-foreground\/\[0\.09\],.data-selected\:bg-foreground\/\[0\.06\],.data-selected\:bg-foreground\/\[0\.08\],.disabled\:bg-foreground\/12,.focus-visible\:bg-foreground\/10,.focus-visible\:bg-foreground\/\[0\.04\],.focus-visible\:bg-foreground\/\[0\.09\],.has-autofill\:bg-foreground\/4,.has-focus-visible\:bg-foreground\/\[0\.09\],.hover\:bg-foreground\/10,.hover\:bg-foreground\/\[0\.09\],.not-data-disabled\:hover\:bg-foreground\/\[0\.09\]) {
 		background-color: rgb(24 24 37 / .5) !important;
-		--p31b-a: rgb(108 112 134 / .4);
-		--p31b-b: rgb(108 112 134 / .4);
+		--p31b-a: #45475A;
+		--p31b-b: #45475A;
 	}
 	html [data-slot="popover-popup"] ol[role="list"] > li:is(.\@min-\[32rem\]\/settings-row\:grid-cols-\[minmax\(0\,1fr\)_auto\],.grid-cols-\[minmax\(0\,1fr\)_auto\]):is(.\[\&\:\:-webkit-scrollbar-thumb\:hover\]\:bg-foreground\/28,.\[\&\:\:-webkit-scrollbar-thumb\]\:bg-foreground\/18,.\[\&\:is\(button\)\]\:hover\:bg-foreground\/5,.\[\&\[data-disabled\]\>\*\]\:after\:bg-foreground\/30,.\[\&\[data-highlighted\]\[data-selected\]\]\:bg-foreground\/\[0\.09\],.\[\&_\[data-slot\=kbd\]\]\:bg-foreground\/\[0\.08\],.after\:bg-foreground\/55,.bg-foreground\/10,.bg-foreground\/12,.bg-foreground\/15,.bg-foreground\/25,.bg-foreground\/3,.bg-foreground\/5,.bg-foreground\/60,.bg-foreground\/65,.bg-foreground\/70,.bg-foreground\/72,.bg-foreground\/75,.bg-foreground\/8,.bg-foreground\/80,.bg-foreground\/95,.bg-foreground\/\[0\.025\],.bg-foreground\/\[0\.06\],.bg-foreground\/\[0\.07\],.bg-foreground\/\[0\.08\],.dark\:has-autofill\:bg-foreground\/8,.data-checked\:bg-foreground\/\[0\.08\],.data-highlighted\:bg-foreground\/\[0\.09\],.data-popup-open\:bg-foreground\/\[0\.09\],.data-selected\:bg-foreground\/\[0\.06\],.data-selected\:bg-foreground\/\[0\.08\],.disabled\:bg-foreground\/12,.focus-visible\:bg-foreground\/10,.focus-visible\:bg-foreground\/\[0\.04\],.focus-visible\:bg-foreground\/\[0\.09\],.has-autofill\:bg-foreground\/4,.has-focus-visible\:bg-foreground\/\[0\.09\],.hover\:bg-foreground\/10,.hover\:bg-foreground\/\[0\.09\],.not-data-disabled\:hover\:bg-foreground\/\[0\.09\])::after { z-index: 1 !important; }
 

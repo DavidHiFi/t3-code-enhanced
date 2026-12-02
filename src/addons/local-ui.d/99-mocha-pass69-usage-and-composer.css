@@ -44,7 +44,7 @@ html body [data-slot="toggle-group"][aria-label="Usage breakdown"] > [data-slot=
 html body [data-slot="toggle-group"][aria-label="Usage breakdown"] > button[data-slot="toggle"] {
 	height: 26px !important;
 	padding: 0 10px !important;
-	border: 2px solid rgb(108 112 134 / .58) !important;
+	border: 2px solid #45475A !important;
 	border-radius: 9px !important;
 	background: rgb(24 24 37 / .7) padding-box !important;
 	color: #a6adc8 !important;
@@ -68,7 +68,7 @@ html body [data-slot="toggle-group"][aria-label="Usage breakdown"] > button[data
 html body div:has(> [data-slot="toggle-group"][aria-label="Usage breakdown"]) ~ table {
 	border-collapse: separate !important;
 	border-spacing: 0 !important;
-	border: 2px solid rgb(108 112 134 / .58) !important;
+	border: 2px solid #45475A !important;
 	border-radius: 12px !important;
 	background: #181825 padding-box !important;
 	overflow: clip !important;

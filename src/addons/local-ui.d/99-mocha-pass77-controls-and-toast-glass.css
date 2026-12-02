@@ -1,0 +1,29 @@
+/* Pass 77 (2026-12-02): owner run 18.
+   1. Panel layout buttons (top right). With the right panel closed they float over the chat
+      header dock (y 6 to 58, 2px edge, radius 12) but were placed for the bare 52px top bar:
+      6px too high and running over the dock's right edge. Centre them in the dock and keep the
+      same 11px gap to its right edge as above and below. With the right panel open they sit in
+      the panel's tab bar, which already reserves room for them, so that case is left alone.
+   2. Toasts were a 95% flat fill, so text behind still read through (owner screenshot:
+      "Foxtrot", "Homelab Home" under "Thread failed"). Owner asked for real glass: a deep
+      frost that blurs the content behind away, over a Mocha tint (red tint for errors).
+      Proved with glass-check.py on a live error toast over the thread details panel. */
+@layer theme {
+	html:not(:has([data-right-panel-tabbar])) div.pointer-events-none.fixed:has([data-panel-layout-controls]) {
+		top: 6px !important;
+		right: 27px !important;
+		margin-right: 0 !important;
+	}
+
+	html :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass,
+	html :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass:is(:hover, [data-p31f-hover]) {
+		background-color: rgb(30 30 46 / .50) !important;
+		background-image: none !important;
+		-webkit-backdrop-filter: blur(26px) saturate(1.3) !important;
+		backdrop-filter: blur(26px) saturate(1.3) !important;
+	}
+	html :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass[data-type="error"],
+	html :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass[data-type="error"]:is(:hover, [data-p31f-hover]) {
+		background-color: rgb(72 40 58 / .60) !important;
+	}
+}

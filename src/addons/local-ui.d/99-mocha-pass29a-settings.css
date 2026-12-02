@@ -21,8 +21,8 @@ html [data-slot="sidebar-footer"] [data-t3enh-update] { margin-left: 0 !importan
 	/* 2. provider rows at rest: grey edge on the pass 28 ::after frame (hover/selected rule is
 	      more specific, so it still sets the gradient) */
 	html [data-slot="settings-row"]:has(button[aria-label^="Select "]) {
-		--t28-a: rgb(108 112 134 / .4);
-		--t28-b: rgb(108 112 134 / .4);
+		--t28-a: #45475A;
+		--t28-b: #45475A;
 	}
 
 	/* 3. Enhanced card switch: knob travel matches T3's switch (thumb-size minus 4px) */
@@ -48,7 +48,7 @@ html [data-slot="sidebar-footer"] [data-t3enh-update] { margin-left: 0 !importan
 		input[aria-label="Working color hex code"] ~ button,
 		[data-t3enh-settings] .t3enh-btn:not([data-primary])
 	):not(nav *) {
-		border-color: rgb(108 112 134 / .4) !important;
+		border-color: #45475A !important;
 	}
 	/* T3's 1px highlight shadow on ::before lands on the top edge only; drop it so all sides match */
 	html [data-app-modal][aria-label="Settings"] :is(

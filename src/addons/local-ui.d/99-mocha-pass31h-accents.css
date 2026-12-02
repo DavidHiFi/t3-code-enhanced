@@ -5,8 +5,8 @@
    4. Brand dock: grey rest edge, blue-to-mauve hover frame and glow, Mocha-only night galaxy.
    Rollback: delete this file and reload T3. */
 
-@property --p31h-a { syntax: "<color>"; inherits: false; initial-value: rgb(108 112 134 / 0.55); }
-@property --p31h-b { syntax: "<color>"; inherits: false; initial-value: rgb(108 112 134 / 0.55); }
+@property --p31h-a { syntax: "<color>"; inherits: false; initial-value: #45475A; }
+@property --p31h-b { syntax: "<color>"; inherits: false; initial-value: #45475A; }
 
 @keyframes p31h-spin { to { transform: rotate(360deg); } }
 
@@ -138,8 +138,8 @@ html [data-chat-composer-surface] button.isolate.rounded-full:has(> span > svg[d
 	transition: --p31h-a 150ms ease-out, --p31h-b 150ms ease-out !important;
 }
 html [data-chat-composer-surface] button.isolate.rounded-full:has(> span > svg[data-stage-art]) {
-	--p31h-a: rgb(108 112 134 / 0.55);
-	--p31h-b: rgb(108 112 134 / 0.55);
+	--p31h-a: #45475A;
+	--p31h-b: #45475A;
 	transition-property: transform, box-shadow, --p31h-a, --p31h-b !important;
 }
 html [data-chat-composer-surface] button.isolate.rounded-full:has(> span > svg[data-stage-art]):enabled:hover {
@@ -164,8 +164,8 @@ html body [data-slot="sidebar-inner"] .sidebar-stage-backdrop svg[data-stage-art
 	--stage-night-sparkle: #f5c2e7;
 }
 html body [data-slot="sidebar-inner"] div.relative.flex:is(.\[--toast-header-offset\:var\(--workspace-topbar-height\)\],.h-\[var\(--workspace-topbar-height\)\],.h-\[var\(--workspace-topbar-height\)\]\!,.max-h-\[var\(--workspace-topbar-height\)\]\!,.min-h-\[var\(--workspace-topbar-height\)\],.min-h-\[var\(--workspace-topbar-height\)\]\!,.pb-\(--workspace-topbar-height\),.wco\:h-\[calc\(100\%-var\(--workspace-topbar-height\)\)\],.wco\:max-h-\[calc\(100\%-var\(--workspace-topbar-height\)\)\],.wco\:mt-\(--workspace-topbar-height\),.workspace-topbar-height) {
-	--p31h-a: rgb(108 112 134 / 0.55);
-	--p31h-b: rgb(108 112 134 / 0.55);
+	--p31h-a: #45475A;
+	--p31h-b: #45475A;
 	box-shadow: none !important;
 	transition: box-shadow 150ms ease-out, --p31h-a 150ms ease-out, --p31h-b 150ms ease-out !important;
 }
