@@ -1,0 +1,183 @@
+/* Pass 79 (2026-12-02). Owner: settings window has no hover edge; the delete dialog has a stale
+   faint border, a light Cancel fill and a plain blue hover; the top-right details dock is flat dark
+   with doubled edges, a light row hover and a drag grip that sits on the row edge.
+   One rule for all: a 2px #45475A edge at rest that turns into the blue to mauve gradient on hover,
+   dark fills, no glow. Opaque surfaces draw the edge with padding-box/border-box layers; the
+   see-through dock draws it with one masked ring so the gradient never shows through the fill. */
+
+@property --p79-a { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+@property --p79-b { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+
+@layer theme {
+	/* 1. Settings window and every confirm dialog (delete thread, restore defaults, archive). */
+	html body :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"])[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot] {
+		--p79-a: #45475a;
+		--p79-b: #45475a;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#1e1e2e, #1e1e2e) padding-box, linear-gradient(100deg, var(--p79-a), var(--p79-b)) border-box !important;
+		box-shadow: 0 12px 32px rgb(17 17 27 / 0.55) !important;
+		outline: none !important;
+		transition-property: scale, opacity, translate, transform, --p79-a, --p79-b !important;
+		transition-duration: 0.2s, 0.2s, 0.2s, 0.2s, 0.16s, 0.16s !important;
+	}
+	html body :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"])[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]:hover {
+		--p79-a: #89b4fa;
+		--p79-b: #cba6f7;
+	}
+	/* the older ring layer would draw a second edge inside this one */
+	html body :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"])[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]::after {
+		content: none !important;
+	}
+
+	/* the image viewer is a dialog too, but it shows a bare picture with no frame */
+	html body [data-slot="dialog-popup"][data-slot]:has(div.max-w-\[var\(--media-width\)\]) {
+		border-color: transparent !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+
+	/* 2. Dialog footer buttons: one dark fill, the same edge, gradient on hover and keyboard focus.
+	      Cancel was a grey 32% wash with a plain blue inset ring; Confirm had a separate ring layer. */
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot] {
+		--p79-a: #45475a;
+		--p79-b: #45475a;
+		border: 2px solid transparent !important;
+		border-radius: 10px !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p79-a), var(--p79-b)) border-box !important;
+		box-shadow: none !important;
+		outline: none !important;
+		transition: --p79-a 0.16s ease, --p79-b 0.16s ease, background-color 0.16s ease !important;
+	}
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]:is(:hover:not(:disabled), :focus-visible) {
+		--p79-a: #89b4fa;
+		--p79-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p79-a), var(--p79-b)) border-box !important;
+		box-shadow: none !important;
+	}
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]::after {
+		content: none !important;
+	}
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]::before {
+		box-shadow: none !important;
+		background: none !important;
+	}
+
+	/* 3. Details dock: the outer layer was a solid dark box 8px wider than the card. */
+	html body [data-slot="popover-popup"][aria-label="Thread details"][aria-label] {
+		background: transparent !important;
+		box-shadow: none !important;
+		/* will-change makes this layer a backdrop root, so the card's blur would only see this
+		   empty layer instead of the app behind it */
+		will-change: auto !important;
+	}
+	html body [data-slot="popover-popup"][aria-label="Thread details"][aria-label]::before {
+		content: none !important;
+	}
+
+	/* 4. The card itself: frosted Mocha glass, one 2px masked ring (grey at rest, gradient on hover). */
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card] {
+		--p79-a: #45475a;
+		--p79-b: #45475a;
+		position: relative !important;
+		border: 0 !important;
+		padding: 2px !important;
+		background-color: rgb(24 24 37 / 0.55) !important;
+		background-image: none !important;
+		-webkit-backdrop-filter: blur(26px) saturate(1.3) !important;
+		backdrop-filter: blur(26px) saturate(1.3) !important;
+		box-shadow: 0 18px 40px -12px rgb(17 17 27 / 0.8) !important;
+		transition: --p79-a 0.16s ease, --p79-b 0.16s ease !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card]:hover {
+		--p79-a: #89b4fa;
+		--p79-b: #cba6f7;
+		border: 0 !important;
+		box-shadow: 0 18px 40px -12px rgb(17 17 27 / 0.8) !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card]::after {
+		content: "" !important;
+		position: absolute !important;
+		inset: 0 !important;
+		z-index: 6 !important;
+		border-radius: inherit !important;
+		padding: 2px !important;
+		background: linear-gradient(100deg, var(--p79-a), var(--p79-b)) !important;
+		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+		-webkit-mask-composite: xor !important;
+		mask-composite: exclude !important;
+		pointer-events: none !important;
+	}
+
+	/* 5. Dock rows: dark hover fill, no inner glow, no tinted wash, no box inside the branch picker. */
+	html body [data-thread-details-card][data-thread-details-card] :is(.group\/details-split, .group\/details-items div.cursor-default, [data-slot="tooltip-trigger"].grid-cols-subgrid, [data-slot="combobox-trigger"], [data-composer-context-control], [data-slot="tooltip-trigger"]:is(button)):is(:hover, [data-t25f], :has([data-popup-open]), [data-popup-open]) {
+		background-color: rgb(17 17 27 / 0.55) !important;
+		background-image: none !important;
+		box-shadow: none !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card] [data-slot="tooltip-trigger"].grid-cols-subgrid:is(:hover, [data-t25f]) {
+		box-shadow: 0 0 0 3px rgb(17 17 27 / 0.55) !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card] :is([data-slot="combobox-trigger"], [data-composer-context-control]) {
+		background-image: none !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card] [data-slot="select-icon"],
+	html body [data-thread-details-card][data-thread-details-card] [data-slot="select-icon"]:hover {
+		background: transparent !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card] [data-slot="select-icon"]::before {
+		content: none !important;
+	}
+	/* the run context row (machine and folder) had no hover edge at all */
+	html body [data-thread-details-card][data-thread-details-card] [data-composer-context-control]:hover::after {
+		background: linear-gradient(100deg, #89b4fa, #cba6f7) !important;
+	}
+
+	/* 6. Drag grip: centred in the 8px lane between the card edge and the row edges. */
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] [data-thread-details-block-id][data-thread-details-block-id] > button[aria-label^="Move "][aria-label][aria-label] {
+		left: -8px !important;
+		inset-inline-start: -8px !important;
+		width: 8px !important;
+		min-width: 0 !important;
+		border: 0 !important;
+		padding: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] [data-thread-details-block-id][data-thread-details-block-id] > button[aria-label^="Move "][aria-label][aria-label].start-0 {
+		left: 0 !important;
+		inset-inline-start: 0 !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] [data-thread-details-block-id][data-thread-details-block-id] > button[aria-label^="Move "][aria-label][aria-label] svg {
+		width: 8px !important;
+		height: 12px !important;
+		flex: none !important;
+	}
+
+	/* 8. Settings "Project scope" picker: same stale dark edge and grey 32% wash as Cancel had. */
+	html body [data-slot="combobox-trigger"][aria-label^="Project scope"][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot] {
+		--p79-a: #45475a;
+		--p79-b: #45475a;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p79-a), var(--p79-b)) border-box !important;
+		box-shadow: none !important;
+		transition: --p79-a 0.16s ease, --p79-b 0.16s ease !important;
+	}
+	html body [data-slot="combobox-trigger"][aria-label^="Project scope"][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]:is(:hover, :focus-visible, [data-popup-open]) {
+		--p79-a: #89b4fa;
+		--p79-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p79-a), var(--p79-b)) border-box !important;
+	}
+
+	/* 7. Pass 78 badge and send button: the owner wants no hover glow, only the edge. */
+	html.dark nav[aria-label="Thread breadcrumb"] li[aria-current="page"] > [data-slot="badge"]:hover,
+	html.dark body [data-chat-composer-surface] button.rounded-full.bg-message-action:is(:hover, :focus-visible):enabled {
+		box-shadow: none !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html body :is([data-slot="alert-dialog-popup"], [data-slot="dialog-popup"], [data-thread-details-card]),
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a) {
+		transition: none !important;
+	}
+}
