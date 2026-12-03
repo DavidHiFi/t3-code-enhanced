@@ -1,0 +1,106 @@
+/* Pass 81 (2026-12-03). Owner: jagged ring on the send button, see-through toasts, the scroller
+   pill sitting on the chat border, red fill poking past the error toast's edge, and a pale
+   Ready badge with no edge.
+   1. Send button: the masked ::after ring came out jagged on a circle. The edge is now the
+      button's own border, painted as two background layers (fill in the padding box, edge in
+      the border box), which Chromium smooths properly. Grey at rest, blue to mauve on hover.
+   2. Toasts: plain blur let text behind them read through. They now use the pass 24 frost
+      filter, the same real glass as menus.
+   3. Toast edge: the fill ran under a transparent border with the ring drawn outside it, so the
+      fill's corners could show past the ring. The edge is a real 2px border now and the fill
+      stops inside it. The hover ring sits exactly on that border.
+   4. Scroller pill (turn jump strip) moved left, clear of the chat panel's border.
+   5. Ready badge in the details card: dark fill and a grey 2px edge at rest, the gradient edge
+      on a #313244 fill on hover.
+   Rollback: delete this file, reload T3. */
+
+@property --p81-a { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+@property --p81-b { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+
+@layer theme {
+	/* 1. send button */
+	html body [aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"] {
+		--p81-a: #45475a;
+		--p81-b: #45475a;
+		box-sizing: border-box !important;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#89b4fa, #89b4fa) padding-box, linear-gradient(100deg, var(--p81-a), var(--p81-b)) border-box !important;
+		box-shadow: none !important;
+		transform: none !important;
+		scale: 1 !important;
+		transition: --p81-a 0.2s ease, --p81-b 0.2s ease, opacity 0.2s ease !important;
+	}
+	html body [aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"]:is(:hover, :focus-visible) {
+		--p81-a: #89b4fa;
+		--p81-b: #cba6f7;
+	}
+	html body [aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"]::before,
+	html body [aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"]::after {
+		content: none !important;
+		display: none !important;
+	}
+	html body [aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"][aria-label="Submit message"] > span {
+		inset: 0 !important;
+		width: auto !important;
+		height: auto !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		border: 0 !important;
+	}
+
+	/* 2 and 3. toasts: frost glass, real border, fill inside the border */
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass,
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass:is(:hover, [data-p31f-hover]) {
+		border: 2px solid #45475a !important;
+		background-color: rgb(30 30 46 / 0.72) !important;
+		background-image: none !important;
+		background-clip: padding-box !important;
+		-webkit-backdrop-filter: var(--t24-frost) !important;
+		backdrop-filter: var(--t24-frost) !important;
+	}
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass[data-type="error"],
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass[data-type="error"]:is(:hover, [data-p31f-hover]) {
+		background-color: rgb(62 36 52 / 0.78) !important;
+	}
+	/* the hover ring lies exactly on the border, same corners */
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass::before {
+		inset: -2px !important;
+		padding: 0 !important;
+		box-sizing: border-box !important;
+		border: 2px solid transparent !important;
+		border-radius: 8px !important;
+		background-origin: border-box !important;
+		background-clip: border-box !important;
+		-webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
+		mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
+		-webkit-mask-composite: xor !important;
+		mask-composite: exclude !important;
+	}
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass {
+		border-radius: 8px !important;
+	}
+
+	/* 4. scroller pill off the chat border */
+	html body [class*="group/minimap"] div.absolute.top-1\/2.pointer-events-auto.pointer-events-auto.pointer-events-auto {
+		margin-left: -15px !important;
+	}
+
+	/* 5. Ready badge */
+	html body [data-thread-details-card] button.h-5.rounded-md.h-5.rounded-md.h-5.rounded-md.h-5.rounded-md {
+		--p81-a: #45475a;
+		--p81-b: #45475a;
+		border: 2px solid transparent !important;
+		border-radius: 999px !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p81-a), var(--p81-b)) border-box !important;
+		color: #cdd6f4 !important;
+		box-shadow: none !important;
+		padding: 0 7px !important;
+		transition: --p81-a 0.2s ease, --p81-b 0.2s ease, color 0.2s ease !important;
+	}
+	html body [data-thread-details-card] button.h-5.rounded-md.h-5.rounded-md.h-5.rounded-md.h-5.rounded-md:is(:hover, :focus-visible, [data-pressed]) {
+		--p81-a: #89b4fa;
+		--p81-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p81-a), var(--p81-b)) border-box !important;
+		color: #cdd6f4 !important;
+	}
+}
