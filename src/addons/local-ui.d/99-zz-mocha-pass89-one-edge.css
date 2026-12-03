@@ -192,10 +192,7 @@
 		background-color: rgb(24 24 37) !important;
 		background-image: none !important;
 	}
-	html[data-window-material] body main[data-slot="sidebar-inset"]:not(#p89):not(#p89) {
-		background-color: rgb(30 30 46) !important;
-		background-image: none !important;
-	}
+	/* middle panel: no solid fill here any more; pass 90 gives it back the window glass */
 	html body main[data-slot="sidebar-inset"] .chat-content-lane:not(#p89):not(#p89) {
 		background-color: transparent !important;
 	}

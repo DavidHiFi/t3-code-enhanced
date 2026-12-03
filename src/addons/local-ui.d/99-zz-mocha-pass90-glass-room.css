@@ -1,0 +1,53 @@
+/* Pass 90 (2026-12-04). Owner, three items:
+   1. Regression: pass 89 made the middle panel solid, so it stopped at a hard edge against the glass
+      round it ("the blur in the title bar looks good, then the entire area just looks off"). The
+      middle panel is the window glass again, the same sheet as the title bar. The sidebar, header,
+      composer and message cards keep their own docks on top.
+   2. No breathing room: the right panel's rows (run context, editor, scripts, branch, pull request,
+      git actions, repositories) sat edge to edge. Now 8px between every edged row.
+   3. Doubled frames: the back / forward / breadcrumb pill drew its own frame inside the header dock,
+      the sidebar's logo strip drew a ring inside the sidebar dock, and Lineage time chips drew a frame
+      inside their row. The outer dock owns the one edge in each case.
+   Rollback: delete this file; the change is gone at the next T3 start. */
+
+@layer theme {
+	/* ---- 1. Middle panel: the window glass, no fill of its own ---- */
+	html[data-window-material] body main[data-slot="sidebar-inset"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
+		background-color: transparent !important;
+		background-image: none !important;
+	}
+
+	/* ---- 2. Right panel: 8px between edged rows ---- */
+	html body [data-thread-details-card] [data-thread-details-unit] > section > div[class~="flex-col"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
+		row-gap: 8px !important;
+	}
+	html body [data-thread-details-card] [data-thread-details-block="true"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
+		display: flex !important;
+		flex-direction: column !important;
+		row-gap: 8px !important;
+	}
+	html body [data-thread-details-card] [data-thread-panel-run-context] > div[class~="flex-col"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
+		row-gap: 8px !important;
+	}
+
+	/* ---- 3. One edge per area ---- */
+	/* back, forward and breadcrumb sit straight in the header dock, no pill frame of their own */
+	html body main header nav > ol:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90),
+	html body main header nav > ol:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):is(:hover, :focus-within, [data-audit-hover]) {
+		border-color: transparent !important;
+		box-shadow: none !important;
+	}
+	html body main header nav > ol:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90)::after {
+		content: none !important;
+	}
+	/* sidebar logo strip: no ring inside the sidebar dock */
+	html body [data-slot="sidebar-inner"] div[class*="workspace-topbar-height"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90)::after {
+		content: none !important;
+	}
+	/* Lineage: time chips are plain text inside their row */
+	html body [data-thread-relationships-panel] :is([data-slot="badge"], [class~="tabular-nums"]):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
+		border-color: transparent !important;
+		box-shadow: none !important;
+		background-color: transparent !important;
+	}
+}
