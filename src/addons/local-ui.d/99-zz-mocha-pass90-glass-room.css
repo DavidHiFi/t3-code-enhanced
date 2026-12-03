@@ -31,15 +31,7 @@
 	}
 
 	/* ---- 3. One edge per area ---- */
-	/* back, forward and breadcrumb sit straight in the header dock, no pill frame of their own */
-	html body main header nav > ol:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90),
-	html body main header nav > ol:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):is(:hover, :focus-within, [data-audit-hover]) {
-		border-color: transparent !important;
-		box-shadow: none !important;
-	}
-	html body main header nav > ol:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90)::after {
-		content: none !important;
-	}
+	/* the back / forward / breadcrumb pill keeps its own frame (owner, 2026-12-04: removing it was wrong) */
 	/* sidebar logo strip: no ring inside the sidebar dock */
 	html body [data-slot="sidebar-inner"] div[class*="workspace-topbar-height"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90)::after {
 		content: none !important;
