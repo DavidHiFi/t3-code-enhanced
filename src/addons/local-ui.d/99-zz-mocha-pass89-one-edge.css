@@ -1,0 +1,348 @@
+/* Pass 89 (2026-12-03). Owner, four items, all repeats:
+   1. "Visual artifacting ... everywhere" (blotchy soft shapes and grain in dark areas). The app's
+      big surfaces were thin tints (sidebar 14%, chat 0 to 58%) over the window glass, so the
+      blurred desktop came through as blobs and the glass grain showed. Every dialog also blurred
+      the app behind it, and the Settings window blurred that again. Now: one even, heavy Mocha
+      tint on the sidebar, chat and side panels, no stacked lane tints, a plain dim behind dialogs
+      (no blur), and the Settings window is near-solid.
+   2. Jagged ring on the round send button. Earlier fixes only matched "Submit message"; the same
+      button is "Queue message" while an agent runs, and there an old masked ring (pass 31h) still
+      drew a stair-stepped grey circle. Every label now gets the edge as the button's own border,
+      painted as two background layers, which Chromium smooths. No glow, no growing on hover.
+   3. Stacked fat edges on hover and focus ("Previous agents" and many more). Old passes add a
+      lavender inset ring, a Tailwind focus ring or an outline on top of the 2px border. Those are
+      gone: a hovered or focused control shows only its own 2px edge, and its fill never changes.
+   4. Map / List switch (Settings, Connections): the selected tab had a masked ring with mismatched
+      inner corners. Now the group has one 2px grey edge, the selected tab one smooth 2px blue to
+      mauve edge, and corners follow the group's radius.
+   Rollback: delete this file and reload T3. */
+
+@property --p89-a { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+@property --p89-b { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+
+@layer theme {
+	/* ---- 3a. Old glow tokens are empty. The ring tokens stay: on a control with no border the
+	   inset ring is its one and only edge. On a control with a border, 3c removes the ring. ---- */
+	:root:root:root:root:not(#p89):not(#p89) {
+		--t4-glow: 0 0 #0000 !important;
+		--t5-glow: 0 0 #0000 !important;
+		--t6-glow: 0 0 #0000 !important;
+		--t15-glow: 0 0 #0000 !important;
+		--t3h-glow: 0 0 #0000 !important;
+		--t22-halo: 0 0 #0000 !important;
+		--p31g-glow: 0 0 #0000 !important;
+		--p31g-glow-tight: 0 0 #0000 !important;
+	}
+
+	/* ---- 3b. No outline or Tailwind focus ring on any state ---- */
+	html body :is(button, a[href], [role="button"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], input, textarea, select, summary, [tabindex="0"], [data-slot="toggle"]):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-expanded="true"], [data-audit-hover]) {
+		outline: none !important;
+		--tw-ring-shadow: 0 0 #0000 !important;
+		--tw-ring-offset-shadow: 0 0 #0000 !important;
+		--tw-ring-color: transparent !important;
+		--tw-ring-offset-width: 0px !important;
+	}
+
+	/* ---- 3c. A control that owns a border shows only that border on any state ---- */
+	html body :is(button, a[href], [role="button"], [role="menuitem"], [role="option"], [role="tab"], [role="switch"], summary, [data-slot="toggle"]):is([class~="border"], [class~="border-2"], [data-slot="toggle"]):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-expanded="true"], [data-audit-hover]) {
+		box-shadow: none !important;
+		filter: none !important;
+	}
+	/* the border itself is the hover edge: blue on the left and top, mauve on the right and bottom,
+	   blended through the corners. A real border, so it stays smooth and the fill never changes. */
+	html body :is(button, a[href], [role="button"], [role="tab"], summary):is([class~="border"], [class~="border-2"]):not([data-slot="toggle-group"] > *):not(.isolate.rounded-full):not(:disabled):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		border-color: #89b4fa #cba6f7 #cba6f7 #89b4fa !important;
+	}
+	/* see-through buttons stay see-through on every state ("ugly light filling") */
+	html body :is(button, a[href], [role="button"]):is([class~="border"], [class~="border-2"])[class~="bg-transparent"]:not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: transparent !important;
+		background-image: none !important;
+	}
+
+	/* ---- 3d. Fills that changed on hover or keyboard focus go back to their rest fill ---- */
+	/* sidebar: Projects and New thread are see-through at rest */
+	html body [data-slot="sidebar-inner"] [data-sidebar="group"] [data-sidebar="menu-button"]:not([data-active="true"]):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: transparent !important;
+	}
+	/* sidebar footer buttons (Settings, Pull requests, Issues, Usage, Check for updates) */
+	html body [data-slot="sidebar-inner"] [data-sidebar="footer"] :is([data-sidebar="menu-button"], [data-slot="tooltip-trigger"]):not([data-active="true"]):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.44) !important;
+	}
+	/* thread rows and the Working / Waiting shelf headers */
+	html body [data-slot="sidebar-inner"] [data-testid="sidebar-row-card"]:not([aria-current]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.42) !important;
+	}
+	html body [data-slot="sidebar-inner"] [data-testid="sidebar-row-card"][aria-current]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: rgb(30 30 46 / 0.78) !important;
+	}
+	html body [data-slot="sidebar-inner"] button[data-sidebar-row^="shelf:"]:not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.36) !important;
+	}
+	html body button[data-slot="sidebar-trigger"]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-audit-hover]) {
+		background-color: rgb(24 24 37) !important;
+	}
+	/* controls with no border of their own (sidebar header icons, shelf headers, footer buttons,
+	   back and forward): the plain 2px inset edge on hover and keyboard focus, like every other */
+	html body :is([data-slot="sidebar-inner"] [data-sidebar="menu-button"], [data-slot="sidebar-inner"] [data-sidebar="footer"] button:not([class~="border"]), button[data-sidebar-row^="shelf:"], button[aria-label="Go back"], button[aria-label="Go forward"]):not(:disabled):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"]:hover, [data-audit-hover]) {
+		box-shadow: inset 0 0 0 2px rgb(137 180 250 / 0.75) !important;
+	}
+	/* back and forward arrows, turn arrows, subagent rows, usage rows: see-through at rest */
+	html body :is(button[aria-label="Go back"], button[aria-label="Go forward"], [data-testid="timeline-minimap"] button, button[data-v2-item-type="subagent"], [data-thread-details-block-id="usage"] [data-slot="tooltip-trigger"]):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: transparent !important;
+	}
+	/* header dock buttons (Maximize panel, terminal, right panel) */
+	html body [data-workspace-titlebar-controls] [data-slot="toggle"]:not([data-pressed]):not([aria-pressed="true"]):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.36) !important;
+	}
+	/* model picker keeps its base fill */
+	html body [data-chat-composer-surface] button.group\/model-trigger:not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-popup-open], [data-audit-hover]) {
+		background-color: rgb(30 30 46) !important;
+	}
+	/* red Stop button keeps its rest strength */
+	html body [data-chat-composer-surface] button[aria-label="Stop generation"]:not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: color-mix(in oklab, var(--destructive) 90%, transparent) !important;
+	}
+	/* "Ran 2 commands" rows: keep the fill, swap the soft glow (pass 58) for the plain 2px edge */
+	html body :is([data-timeline-row-kind="work-toggle"], [data-timeline-row-kind="turn-fold"]) button:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.36) !important;
+		box-shadow: inset 0 0 0 2px rgb(137 180 250 / 0.75) !important;
+		filter: none !important;
+	}
+
+	/* ---- 2. Round send / queue button: one smooth edge, every label ---- */
+	html body [data-chat-composer-surface] button.isolate.rounded-full:not(#p89):not(#p89):not(#p89) {
+		--p89-a: #45475a;
+		--p89-b: #45475a;
+		box-sizing: border-box !important;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#89b4fa, #89b4fa) padding-box, linear-gradient(100deg, var(--p89-a), var(--p89-b)) border-box !important;
+		box-shadow: none !important;
+		filter: none !important;
+		outline: none !important;
+		transform: none !important;
+		scale: 1 !important;
+		animation: none !important;
+		will-change: auto !important;
+		transition: --p89-a 0.18s ease, --p89-b 0.18s ease, opacity 0.18s ease !important;
+	}
+	html body [data-chat-composer-surface] button.isolate.rounded-full:not(#p89):not(#p89):not(#p89):not(:disabled):is(:hover, :focus-visible, [data-audit-hover]) {
+		--p89-a: #89b4fa;
+		--p89-b: #cba6f7;
+	}
+	html body [data-chat-composer-surface] button.isolate.rounded-full:not(#p89):not(#p89):not(#p89)::before,
+	html body [data-chat-composer-surface] button.isolate.rounded-full:not(#p89):not(#p89):not(#p89)::after {
+		content: none !important;
+		display: none !important;
+	}
+	/* the galaxy art fills the inside of the edge, clipped round by the button */
+	html body [data-chat-composer-surface] button.isolate.rounded-full:not(#p89):not(#p89):not(#p89) > span {
+		inset: 0 !important;
+		border-radius: 9999px !important;
+		box-shadow: none !important;
+		border: 0 !important;
+	}
+	/* the red Stop button: no glow, no highlight line, one smooth edge */
+	html body [data-chat-composer-surface] button[aria-label="Stop generation"]:not(#p89):not(#p89):not(#p89),
+	html body [data-chat-composer-surface] button[aria-label="Stop generation"]:not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, :active, [data-audit-hover]) {
+		box-shadow: none !important;
+		filter: none !important;
+		outline: none !important;
+	}
+
+	/* ---- 4. Segmented switches in Settings (Map / List and the rest) ---- */
+	html body [data-app-modal] [data-slot="toggle-group"][data-variant="segmented"]:not(#p89):not(#p89) {
+		border: 2px solid #45475a !important;
+		border-radius: 10px !important;
+		padding: 2px !important;
+		background: #181825 !important;
+		box-shadow: none !important;
+	}
+	html body [data-app-modal] [data-slot="toggle-group"][data-variant="segmented"] > [data-slot="toggle"]:not(#p89):not(#p89):not(#p89) {
+		--p89-a: transparent;
+		--p89-b: transparent;
+		box-sizing: border-box !important;
+		border: 2px solid transparent !important;
+		border-radius: 6px !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p89-a), var(--p89-b)) border-box !important;
+		box-shadow: none !important;
+		outline: none !important;
+		transition: --p89-a 0.16s ease, --p89-b 0.16s ease, color 0.16s ease !important;
+	}
+	html body [data-app-modal] [data-slot="toggle-group"][data-variant="segmented"] > [data-slot="toggle"]:is([data-pressed], [aria-pressed="true"]):not(#p89):not(#p89):not(#p89) {
+		--p89-a: #89b4fa;
+		--p89-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p89-a), var(--p89-b)) border-box !important;
+		color: #cdd6f4 !important;
+	}
+	html body [data-app-modal] [data-slot="toggle-group"][data-variant="segmented"] > [data-slot="toggle"]:not([data-pressed]):not([aria-pressed="true"]):not([data-disabled]):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		--p89-a: #89b4fa;
+		--p89-b: #cba6f7;
+	}
+	html body [data-app-modal] [data-slot="toggle-group"][data-variant="segmented"] > [data-slot="toggle"]:not(#p89):not(#p89):not(#p89)::before,
+	html body [data-app-modal] [data-slot="toggle-group"][data-variant="segmented"] > [data-slot="toggle"]:not(#p89):not(#p89):not(#p89)::after {
+		content: none !important;
+		display: none !important;
+	}
+
+	/* ---- 1. Even, heavy tints: no blurred desktop blobs, no glass grain ---- */
+	html[data-window-material] body [data-slot="sidebar-inner"]:not(#p89):not(#p89) {
+		background-color: rgb(24 24 37 / 0.9) !important;
+		background-image: none !important;
+	}
+	html[data-window-material] body main[data-slot="sidebar-inset"]:not(#p89):not(#p89) {
+		background-color: rgb(30 30 46 / 0.9) !important;
+		background-image: none !important;
+	}
+	html body main[data-slot="sidebar-inset"] .chat-content-lane:not(#p89):not(#p89) {
+		background-color: transparent !important;
+	}
+	/* the floating thread details card */
+	html body .dropdown-glass.contain-paint:not(#p89):not(#p89) {
+		background-color: rgb(30 30 46 / 0.94) !important;
+	}
+	/* behind dialogs: a plain dim, no blur */
+	html body [data-slot="dialog-backdrop"]:not(#p89):not(#p89) {
+		background-color: rgb(17 17 27 / 0.62) !important;
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+	/* Settings window: near-solid Mocha, the blur only softens what little shows */
+	html body [data-app-modal][aria-label="Settings"]:not(#p89):not(#p89):not(#p89),
+	html body [data-app-modal][aria-label="Settings"]:not(#p89):not(#p89):not(#p89):is(:hover, [data-audit-hover]) {
+		background: rgb(30 30 46 / 0.94) padding-box !important;
+		backdrop-filter: blur(40px) !important;
+		-webkit-backdrop-filter: blur(40px) !important;
+	}
+
+	/* ---- 5. Right-hand details card ("Previous agents", Open in VS Code, branch, usage rows) ---- */
+	/* Rows: pass 25 drew a masked ring (square inner corners, so it looked fat and uneven), a 72%
+	   light wash and an inner glow, all at once. Now the row keeps its fill and gets one real 2px
+	   edge on hover, drawn as a border on its overlay so it follows the radius cleanly. */
+	html body [data-thread-details-card] :is([class~="group/details-split"], [class~="group/details-items"] div.cursor-default, [data-slot="tooltip-trigger"].grid-cols-subgrid):not(#p89):not(#p89):not(#p89),
+	html body [data-thread-details-card] :is([class~="group/details-split"], [class~="group/details-items"] div.cursor-default, [data-slot="tooltip-trigger"].grid-cols-subgrid):not(#p89):not(#p89):not(#p89):is(:hover, :focus-within, [data-t25f], [data-audit-hover]) {
+		background-color: transparent !important;
+		background-image: none !important;
+		box-shadow: none !important;
+	}
+	html body [data-thread-details-card] :is([class~="group/details-split"], [class~="group/details-items"] div.cursor-default, [data-slot="tooltip-trigger"].grid-cols-subgrid):not(#p89):not(#p89):not(#p89)::after {
+		padding: 0 !important;
+		border: 2px solid transparent !important;
+		background: none !important;
+		-webkit-mask: none !important;
+		mask: none !important;
+		box-shadow: none !important;
+		transition: border-color 0.16s ease !important;
+	}
+	html body [data-thread-details-card] [data-slot="tooltip-trigger"].grid-cols-subgrid:not(#p89):not(#p89):not(#p89)::after {
+		inset: -3px -6px !important;
+	}
+	html body [data-thread-details-card] :is([class~="group/details-split"], [class~="group/details-items"] div.cursor-default, [data-slot="tooltip-trigger"].grid-cols-subgrid):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, :has(:focus-visible), [data-t25f], [data-audit-hover])::after {
+		border-color: #89b4fa #cba6f7 #cba6f7 #89b4fa !important;
+	}
+	/* buttons inside a row stay flat: the row owns the one edge */
+	html body [data-thread-details-card] [class~="group/details-split"] button:not(#p89):not(#p89):not(#p89):not(#p89),
+	html body [data-thread-details-card] [class~="group/details-split"] button:not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		border-color: transparent !important;
+		background-color: transparent !important;
+		background-image: none !important;
+		box-shadow: none !important;
+	}
+	html body [data-thread-details-card] [class~="group/details-split"] button:not(#p89):not(#p89):not(#p89):not(#p89)::after {
+		content: none !important;
+	}
+	/* standalone see-through buttons in the card ("Previous agents") rest on the grey 2px edge */
+	html body :is([data-thread-details-card], [data-thread-details-unit]) button:is([class~="border"], [class~="border-2"])[class~="border-transparent"]:not([class~="group/details-split"] *):not(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"], [data-audit-hover]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89) {
+		border-color: #45475a !important;
+	}
+	/* the older overlay ring (pass 31g) under a hovered bordered button would stack a second edge */
+	html body button:is([class~="border"], [class~="border-2"]):not([class*=" after:"]):not([class^="after:"]):not(.isolate.rounded-full):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover])::after {
+		content: none !important;
+	}
+
+	/* ---- 6. Settings pages: no fill change, no glow, one 2px edge ---- */
+	/* side menu: idle items stay see-through, the open page keeps its dark fill */
+	html body button[data-settings-section]:not([data-active="true"]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: transparent !important;
+	}
+	html body button[data-settings-section][data-active="true"]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: rgb(24 24 37 / 0.75) !important;
+	}
+	html body button[data-settings-section]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		box-shadow: none !important;
+		filter: none !important;
+	}
+	/* borderless controls: the edge is an inset 2px line, nothing else */
+	html body :is(button[data-settings-section], button.cl-userButtonTrigger, button[data-slot="collapsible-trigger"]):not(:disabled):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		box-shadow: inset 0 0 0 2px rgb(137 180 250 / 0.75) !important;
+	}
+	html body button.cl-userButtonTrigger:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: transparent !important;
+	}
+	/* the panel toggle keeps its dark fill whether open or shut */
+	html body button[aria-label="Toggle thread details panel"]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: rgb(24 24 37) !important;
+	}
+	/* outline buttons ("Link several...") keep their rest fill */
+	html body button[class~="dark:bg-input/32"]:not([role="combobox"]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: oklab(0.290083 0.00680958 -0.0299234 / 0.32) !important;
+		background-image: none !important;
+	}
+	/* disabled buttons never light up */
+	html body button:is(:disabled, [aria-disabled="true"])[class~="bg-transparent"]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]),
+	html body button[aria-label="Fit the map to view"]:disabled:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [aria-pressed="true"], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: transparent !important;
+		box-shadow: none !important;
+	}
+	/* settings search pill: grey line at rest, blue line while typing, fill never changes */
+	html body div.rounded-md:not([class~="border"]):has(> span[data-slot="input-control"] > input[data-slot="input"]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89) {
+		box-shadow: inset 0 0 0 2px #45475a !important;
+	}
+	html body div.rounded-md:not([class~="border"]):has(> span[data-slot="input-control"] > input[data-slot="input"]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-within, [data-audit-hover]) {
+		box-shadow: inset 0 0 0 2px rgb(137 180 250 / 0.75) !important;
+	}
+	html body div.rounded-md:not([class~="border"]):has(> span[data-slot="input-control"] > input[aria-label="Search settings"]):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-within, [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.44) !important;
+	}
+	html body div.rounded-md:not([class~="border"]):has(> span[data-slot="input-control"] > input:not([aria-label="Search settings"])):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-within, [data-audit-hover]) {
+		background-color: transparent !important;
+	}
+	/* boxed fields ("Find a machine"): grey 2px edge at rest, blue to mauve while focused */
+	html body div[class~="border"]:has(> span > input, > input):not(:has(input:disabled)):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89) {
+		border-color: #45475a !important;
+		box-shadow: none !important;
+	}
+	html body div[class~="border"]:has(> span > input, > input):not(:has(input:disabled)):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-within, [data-audit-hover]) {
+		border-color: #89b4fa #cba6f7 #cba6f7 #89b4fa !important;
+		background-color: rgb(24 24 37) !important;
+	}
+
+	/* drop-down pickers ("Thread notifications") are see-through at rest and stay that way */
+	html body button[class~="dark:bg-input/32"][role="combobox"]:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [data-pressed], [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		background-color: transparent !important;
+		background-image: none !important;
+	}
+	/* sidebar shelf headers ("Pinned"): same dark fill on hover, the grey line turns blue, no glow */
+	html body button.t3l-shelf-btn:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus, :focus-visible, :active, [aria-expanded="true"], [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.36) !important;
+		background-image: none !important;
+		box-shadow: inset 0 0 0 2px #45475a !important;
+		filter: none !important;
+	}
+	html body button.t3l-shelf-btn:not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89b):not(#p89b):not(#p89b):not(#p89b):not(#p89b):not(#p89b):is(:hover, :focus-visible, [data-audit-hover]) {
+		box-shadow: inset 0 0 0 2px rgb(137 180 250 / 0.75) !important;
+	}
+
+	/* Map / List switch: the picked side keeps its look, the other side shows the hover edge */
+	html body [data-slot="toggle-group"] > button[data-slot="toggle"]:not([aria-pressed="true"]):not(:disabled):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):not(#p89):is(:hover, :focus-visible, [data-audit-hover]) {
+		border-color: #89b4fa #cba6f7 #cba6f7 #89b4fa !important;
+		background-color: transparent !important;
+		box-shadow: none !important;
+	}
+
+	/* branch rows with big change counts were wider than the panel, so the panel faded its right
+	   side and dimmed every right-hand edge: the branch name gives way (ends in ...) instead */
+	html body span[class~="max-w-2/3"][class~="shrink-0"][class~="truncate"]:not(#p89):not(#p89):not(#p89) {
+		flex-shrink: 1 !important;
+		min-width: 3ch !important;
+	}
+}
