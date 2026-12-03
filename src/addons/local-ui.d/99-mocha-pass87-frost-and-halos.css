@@ -1,0 +1,97 @@
+/* Pass 87 (2026-12-03). Owner, four items:
+   1. "Weird box dropping down there ... extending out into the search bar." Pass 86 gave the
+      sidebar header 16px of overflow so the T3 icon glow had room. The header's galaxy art is an
+      80px layer inside a 52px box, so it hung 16px past the header's bottom edge, over its border
+      and into the search box. The art now fills the header exactly, inside its border.
+   2. "Still, the glow is fucked" (Settings / General breadcrumb). The soft blue and mauve hover
+      halo, and the dark haze under it at rest, are gone. The shared hover halo every box used
+      (pass 31g) is switched off too, so a hovered box shows only its clean 2px edge.
+   3. "The entire UI is missing the glassy blur material" (Settings). Pass 29a made the window
+      solid Mocha. It is now frosted: a heavy blur with a Mocha tint, so colour moves under it and
+      text behind never reads. The side menu and header are clear, so the frost shows through
+      them; the setting cards stay solid tiles on the glass. The window edge is a ring drawn over
+      the frost (grey at rest, blue to mauve on hover), because a gradient border painted as a
+      background would show through a see-through fill.
+   4. Seams. Behind a dialog the app sat sharp under a dim layer, so each thread card's edges and
+      the gaps between cards read as light stripes. The dim layer behind every dialog now blurs
+      the app too, so nothing behind it shows hard lines.
+   Rollback: delete this file and reload T3. */
+
+@property --p87-e1 { syntax: "<color>"; inherits: false; initial-value: rgb(108 112 134 / 0.45); }
+@property --p87-e2 { syntax: "<color>"; inherits: false; initial-value: rgb(108 112 134 / 0.45); }
+
+:root:not(#p87) {
+	--p31g-glow: 0 0 #0000;
+	--p31g-glow-tight: 0 0 #0000;
+}
+
+@layer theme {
+	/* 1. Sidebar header art stays inside the header's border */
+	html body [data-slot="sidebar-inner"] .sidebar-stage-backdrop:not(#p87):not(#p87) {
+		inset: 0 !important;
+		height: auto !important;
+		border-radius: 10px !important;
+	}
+
+	/* 2. Breadcrumb in the Settings header: clean edge, no halo */
+	html body [data-app-modal][aria-label="Settings"] header nav[aria-label$="breadcrumb"] > ol:not(#p87):not(#p87),
+	html body [data-app-modal][aria-label="Settings"] header nav[aria-label$="breadcrumb"] > ol:not(#p87):not(#p87):is(:hover, :has(:focus-visible), [data-audit-hover]) {
+		box-shadow: none !important;
+		outline: none !important;
+		filter: none !important;
+	}
+
+	/* 3. Frosted Settings window */
+	html body [data-app-modal][aria-label="Settings"]:not(#p87):not(#p87) {
+		border: 2px solid transparent !important;
+		background: rgb(30 30 46 / 0.74) padding-box !important;
+		backdrop-filter: blur(40px) saturate(1.4) !important;
+		-webkit-backdrop-filter: blur(40px) saturate(1.4) !important;
+		overflow: clip !important;
+		overflow-clip-margin: 2px !important;
+		transition: --p87-e1 0.18s ease, --p87-e2 0.18s ease, box-shadow 0.18s ease !important;
+	}
+	html body [data-app-modal][aria-label="Settings"]:not(#p87):not(#p87)::after {
+		content: "" !important;
+		position: absolute !important;
+		inset: -2px !important;
+		z-index: 100 !important;
+		padding: 2px !important;
+		border-radius: inherit !important;
+		background: linear-gradient(100deg, var(--p87-e1), var(--p87-e2)) !important;
+		-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+		-webkit-mask-composite: xor !important;
+		mask-composite: exclude !important;
+		pointer-events: none !important;
+	}
+	html body [data-app-modal][aria-label="Settings"]:not(#p87):not(#p87):is(:hover, [data-audit-hover]) {
+		--p87-e1: #89b4fa;
+		--p87-e2: #cba6f7;
+		border-color: transparent !important;
+		background: rgb(30 30 46 / 0.74) padding-box !important;
+	}
+	/* the side menu and the header are clear so the frost shows through them */
+	html body [data-app-modal][aria-label="Settings"]:not(#p87) > div > nav.bg-sidebar {
+		background: rgb(17 17 27 / 0.22) !important;
+	}
+	html body [data-app-modal][aria-label="Settings"]:not(#p87) header {
+		background: transparent !important;
+	}
+
+	/* 4. Every dialog's dim layer blurs the app behind it */
+	html body [data-slot="dialog-backdrop"]:not(#p87) {
+		background-color: rgb(17 17 27 / 0.5) !important;
+		backdrop-filter: blur(14px) saturate(1.2) !important;
+		-webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+	}
+
+	/* 5. The floating sidebar button sat above the dim layer and on the Settings window's corner.
+	      While a dialog is open it goes under the dim layer with the rest of the app. */
+	html body:has([data-slot="dialog-backdrop"]) div.fixed:has(> [data-slot="sidebar-trigger"]):not(#p87):not(#p87) {
+		z-index: 40 !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html body [data-app-modal][aria-label="Settings"]:not(#p87):not(#p87) { transition: none !important; }
+	}
+}
