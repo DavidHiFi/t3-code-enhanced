@@ -1,0 +1,60 @@
+/* Pass 84 (2026-12-03). Owner screenshot of a queued message from another thread:
+   1. The card drew two edges: its own 2px edge (blue to mauve on hover) and a grey ring on the
+      button inside it, with tighter corners, so the left end looked lumpy. The inner button now
+      has no ring and no fill of its own, so the card's edge is the only one.
+   2. "Open thread" carried the same ring with no padding, so the edge hugged the text. It is now
+      a chip like Send now: 24px tall, room either side, grey edge, blue to mauve on hover.
+      An older hover glow (drop-shadow filter) on inline buttons is switched off here.
+   Rollback: delete this file, reload T3. */
+
+@property --p84-a { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+@property --p84-b { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+
+@layer theme {
+	/* 1. one edge on the card */
+	html body section[data-thread-queue][data-thread-queue] li[aria-label^="Queued message"] .border-dashed.rounded-2xl > button[aria-expanded][aria-expanded][aria-expanded],
+	html body section[data-thread-queue][data-thread-queue] li[aria-label^="Queued message"] .border-dashed.rounded-2xl > button[aria-expanded][aria-expanded][aria-expanded]:is(:hover, :focus-visible) {
+		box-shadow: none !important;
+		background: transparent !important;
+		border-color: transparent !important;
+		border-radius: 14px !important;
+	}
+	html body section[data-thread-queue][data-thread-queue] li[aria-label^="Queued message"] .border-dashed.rounded-2xl > button[aria-expanded][aria-expanded][aria-expanded]::after {
+		content: none !important;
+	}
+
+	/* 2. Open thread chip */
+	html body section[data-thread-queue][data-thread-queue] li[aria-label^="Queued message"] button[data-slot="inline-button"][data-slot][data-slot] {
+		--p84-a: #45475a;
+		--p84-b: #45475a;
+		box-sizing: border-box !important;
+		height: 24px !important;
+		min-height: 24px !important;
+		padding: 0 8px !important;
+		border: 2px solid transparent !important;
+		border-radius: 8px !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p84-a), var(--p84-b)) border-box !important;
+		box-shadow: none !important;
+		filter: none !important;
+		color: #bac2de !important;
+		text-decoration: none !important;
+		transition: --p84-a 0.16s ease, --p84-b 0.16s ease, opacity 0.2s ease !important;
+	}
+	html body section[data-thread-queue][data-thread-queue] li[aria-label^="Queued message"] button[data-slot="inline-button"][data-slot][data-slot]:is(:hover, :focus-visible, [data-audit-hover]) {
+		--p84-a: #89b4fa;
+		--p84-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p84-a), var(--p84-b)) border-box !important;
+		color: #cdd6f4 !important;
+		filter: none !important;
+		outline: none !important;
+	}
+	html body section[data-thread-queue][data-thread-queue] li[aria-label^="Queued message"] button[data-slot="inline-button"][data-slot][data-slot]::after {
+		content: none !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html body section[data-thread-queue] li[aria-label^="Queued message"] button[data-slot="inline-button"] {
+		transition: none !important;
+	}
+}
