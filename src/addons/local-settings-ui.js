@@ -25,9 +25,13 @@ try {
 			const ok = list.filter((a) => a && a.limits && Array.isArray(a.limits.windows) && !reason(a.limits));
 			if (!ok.length) return (list.find((a) => a && a.instanceId === instanceId) || {}).limits;
 			const names = self.T3N || {};
+			const nameOf = (a) => (names[a.email] !== undefined ? names[a.email] : String(a.email || a.id || "").slice(0, 5));
+			// Ultra accounts first, then the rest in number order (Pro 1, 2, 3, 4), not the store's order.
+			const rank = (a) => (/ultra/i.test(nameOf(a)) ? 0 : names[a.email] !== undefined ? 1 : 2);
+			ok.sort((x, y) => rank(x) - rank(y) || nameOf(x).localeCompare(nameOf(y), undefined, { numeric: true }));
 			const windows = [];
 			for (const a of ok) {
-				const who = names[a.email] !== undefined ? names[a.email] : String(a.email || a.id || "").slice(0, 5);
+				const who = nameOf(a);
 				for (const w of a.limits.windows) windows.push({ ...w, id: String(a.id || a.email) + ":" + w.id, label: who + " " + w.label });
 			}
 			return { ...ok[0].limits, windows, t3a: 1 };

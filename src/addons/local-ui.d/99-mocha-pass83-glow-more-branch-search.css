@@ -1,0 +1,71 @@
+/* Pass 83 (2026-12-03). Owner screenshots:
+   1. A composer picture tile on hover threw a light outer glow that the composer clipped into a
+      hard straight line. Picture tiles keep their gradient ring and inner glow, no outer glow.
+      Its remove X was a black 65% blob with a white ring: now Mocha dark with the house edge.
+   2. Dock "Show N more" lit up with a light white fill, a blue border and an inset ring. Now a
+      dark fill with the grey edge at rest, #313244 and the blue to mauve edge on hover.
+   3. Dock branch picker ("master") drew a blue border plus the ::after ring inside it, two edges.
+      The ring is gone and the border itself carries the edge, the same way as Project scope.
+   4. Model picker search: the caret sat against the magnifier. The text now starts 28px in.
+   Rollback: delete this file, reload T3. */
+
+@property --p83-a { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+@property --p83-b { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+
+@layer theme {
+	/* 1. picture tiles: no outer glow anywhere (it gets clipped by scrolling parents) */
+	html body :is(
+		div:is(.aspect-\[4\/3\],.aspect-auto,.aspect-square,.aspect-video):is(.group-data-\[collapsible\=icon\]\:overflow-hidden,.overflow-hidden)[data-t3l-pv]:not(button),
+		div[data-t3l-pvz][data-t3l-pvz]:not(button),
+		div[data-chat-composer-expanded-image],
+		button.cursor-zoom-in.overflow-hidden[aria-label^="Preview "]
+	):is(:hover, :focus-within, [data-audit-hover]) {
+		box-shadow: none !important;
+	}
+	html body div[data-chat-composer-expanded-image][data-chat-composer-expanded-image] button[aria-label^="Remove "][aria-label][aria-label][aria-label] {
+		--p83-a: #45475a;
+		--p83-b: #45475a;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p83-a), var(--p83-b)) border-box !important;
+		box-shadow: none !important;
+		color: #cdd6f4 !important;
+		transition: --p83-a 0.16s ease, --p83-b 0.16s ease !important;
+	}
+	html body div[data-chat-composer-expanded-image][data-chat-composer-expanded-image] button[aria-label^="Remove "][aria-label][aria-label][aria-label]:is(:hover, :focus-visible, [data-audit-hover]) {
+		--p83-a: #89b4fa;
+		--p83-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p83-a), var(--p83-b)) border-box !important;
+	}
+
+	/* 2 and 3. dock Show more, branch picker and run context row: one edge, on the border */
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] :is([data-thread-details-block] > button[aria-expanded]:not([aria-haspopup]), [data-slot="combobox-trigger"], [data-composer-context-control])[class][class][class] {
+		--p83-a: #45475a;
+		--p83-b: #45475a;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#181825, #181825) padding-box, linear-gradient(100deg, var(--p83-a), var(--p83-b)) border-box !important;
+		box-shadow: none !important;
+		transition: --p83-a 0.16s ease, --p83-b 0.16s ease !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] :is([data-thread-details-block] > button[aria-expanded]:not([aria-haspopup]), [data-slot="combobox-trigger"], [data-composer-context-control])[class][class][class]:is(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"], [data-audit-hover]) {
+		--p83-a: #89b4fa;
+		--p83-b: #cba6f7;
+		background: linear-gradient(#313244, #313244) padding-box, linear-gradient(100deg, var(--p83-a), var(--p83-b)) border-box !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] :is([data-thread-details-block] > button[aria-expanded]:not([aria-haspopup]), [data-slot="combobox-trigger"], [data-composer-context-control])[class][class][class]::after,
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card] :is([data-thread-details-block] > button[aria-expanded]:not([aria-haspopup]), [data-slot="combobox-trigger"], [data-composer-context-control])[class][class][class]:is(:hover, :focus-visible, [data-popup-open], [aria-expanded="true"], [data-audit-hover])::after {
+		content: none !important;
+		background: none !important;
+	}
+
+	/* 4. picker search: room between the magnifier and the caret */
+	html body [data-model-picker-content][data-model-picker-content] input:is([data-slot="combobox-input"], [type="text"], [type="search"], :not([type]))[class][class] {
+		padding-left: 28px !important;
+		padding-inline-start: 28px !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html body :is([data-thread-details-card], [data-chat-composer-expanded-image]) :is(button, [data-composer-context-control]) {
+		transition: none !important;
+	}
+}
