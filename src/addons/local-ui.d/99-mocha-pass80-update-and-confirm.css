@@ -1,0 +1,48 @@
+/* Pass 80 (2026-12-03). Owner: white blob on the sidebar update button, and the Install update
+   dialog's Confirm text unreadable.
+   1. The update button's small "ready" badge lost its aria-hidden tag in the new T3 build, so pass 24
+      no longer caught it and a shared round-control rule stretched it to a 32px white disc that
+      covered the whole button. Back to a small Mocha blue dot with a dark tick, on the corner.
+   2. Dialog footer buttons kept T3's dark primary text on our dark fill. Text is Mocha text now,
+      in every state.
+   Rollback: delete this file, reload T3. */
+
+@layer theme {
+	html body [data-slot="sidebar-footer"] button[aria-label^="Update"][aria-label^="Update"][aria-label^="Update"][aria-label^="Update"] span.absolute.rounded-full.absolute.rounded-full {
+		inset: auto -5px -5px auto !important;
+		width: 10px !important;
+		height: 10px !important;
+		min-width: 0 !important;
+		min-height: 0 !important;
+		padding: 0 !important;
+		margin: 0 !important;
+		border: 0 !important;
+		border-radius: 999px !important;
+		background: #89b4fa !important;
+		background-image: none !important;
+		color: #11111b !important;
+		box-shadow: 0 0 0 2px #181825 !important;
+		transform: none !important;
+		scale: 1 !important;
+	}
+	html body [data-slot="sidebar-footer"] button[aria-label^="Update"][aria-label^="Update"][aria-label^="Update"][aria-label^="Update"] span.absolute.rounded-full.absolute.rounded-full::before,
+	html body [data-slot="sidebar-footer"] button[aria-label^="Update"][aria-label^="Update"][aria-label^="Update"][aria-label^="Update"] span.absolute.rounded-full.absolute.rounded-full::after {
+		content: none !important;
+	}
+	html body [data-slot="sidebar-footer"] button[aria-label^="Update"][aria-label^="Update"][aria-label^="Update"][aria-label^="Update"] span.absolute.rounded-full.absolute.rounded-full svg {
+		width: 7px !important;
+		height: 7px !important;
+		color: #11111b !important;
+		stroke: #11111b !important;
+	}
+
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot],
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot]:is(:hover, :focus-visible, :focus, :active) {
+		color: #cdd6f4 !important;
+		-webkit-text-fill-color: #cdd6f4 !important;
+		opacity: 1 !important;
+	}
+	html body :is([data-slot="alert-dialog-footer"], [data-slot="dialog-footer"]) :is(button, a)[data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot][data-slot] svg {
+		color: #cdd6f4 !important;
+	}
+}
