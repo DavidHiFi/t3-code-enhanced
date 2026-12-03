@@ -17,8 +17,8 @@
       the app too, so nothing behind it shows hard lines.
    Rollback: delete this file and reload T3. */
 
-@property --p87-e1 { syntax: "<color>"; inherits: false; initial-value: rgb(108 112 134 / 0.45); }
-@property --p87-e2 { syntax: "<color>"; inherits: false; initial-value: rgb(108 112 134 / 0.45); }
+@property --p87-e1 { syntax: "<color>"; inherits: true; initial-value: rgb(108 112 134 / 0.45); }
+@property --p87-e2 { syntax: "<color>"; inherits: true; initial-value: rgb(108 112 134 / 0.45); }
 
 :root:not(#p87) {
 	--p31g-glow: 0 0 #0000;
@@ -27,10 +27,42 @@
 
 @layer theme {
 	/* 1. Sidebar header art stays inside the header's border */
+	/* Pass 88: the art keeps its own 80px size (squashing it to 48px pulled its bright bottom
+	   band into view on hover) and is cut off at the header's inner edge instead. */
 	html body [data-slot="sidebar-inner"] .sidebar-stage-backdrop:not(#p87):not(#p87) {
-		inset: 0 !important;
-		height: auto !important;
-		border-radius: 10px !important;
+		clip-path: inset(0 0 calc(100% - 48px) 0 round 10px) !important;
+	}
+
+	/* Pass 88: the header's hover edge (pass 73) painted its blue to mauve over the whole box, not
+	   just the border, and it showed through the faded bottom of the star art as a bright strip.
+	   The edge is now a ring drawn over the border only, and the soft glow round it is gone. */
+	html body [data-slot="sidebar-inner"] div.relative.flex:has(> .sidebar-stage-backdrop):not(#p87):not(#p87) {
+		border-color: transparent !important;
+		background: none !important;
+		box-shadow: none !important;
+		transition: --p87-e1 0.16s ease, --p87-e2 0.16s ease !important;
+	}
+	html body [data-slot="sidebar-inner"] div.relative.flex:has(> .sidebar-stage-backdrop):not(#p87):not(#p87)::after {
+		content: "" !important;
+		display: block !important;
+		position: absolute !important;
+		inset: -2px !important;
+		z-index: 10 !important;
+		padding: 2px !important;
+		border-radius: 12px !important;
+		background: linear-gradient(100deg, var(--p87-e1), var(--p87-e2)) !important;
+		box-shadow: none !important;
+		-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+		-webkit-mask-composite: xor !important;
+		mask-composite: exclude !important;
+		pointer-events: none !important;
+	}
+	html body [data-slot="sidebar-inner"] div.relative.flex:has(> .sidebar-stage-backdrop):not(#p87):not(#p87):is(:hover, [data-audit-hover]) {
+		--p87-e1: #89b4fa;
+		--p87-e2: #cba6f7;
+		border-color: transparent !important;
+		background: none !important;
+		box-shadow: none !important;
 	}
 
 	/* 2. Breadcrumb in the Settings header: clean edge, no halo */
