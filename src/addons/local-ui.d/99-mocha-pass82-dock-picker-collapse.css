@@ -1,0 +1,79 @@
+/* Pass 82 (2026-12-03). Owner: the top-right details dock still has no real glass and no hover
+   edge, the provider picker has no hover edge, and the top-left collapse button has no fill.
+   1. Dock: pass 79 set its hover colours on the card, but its ring is drawn by ::after and those
+      colours are registered as non-inheriting, so the ring never left grey. The colours now sit on
+      the ring itself. The card also gets the pass 24 frost (flood then blur), not plain blur.
+   2. Provider picker: the outer frame gets the same frost and a ring that turns blue to mauve
+      on hover, set on the ring itself.
+   3. Collapse button and the details toggle: solid Mocha fill instead of a faint see-through one,
+      #313244 on hover.
+   Rollback: delete this file, reload T3. */
+
+@property --p82-a { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+@property --p82-b { syntax: "<color>"; inherits: false; initial-value: #45475a; }
+
+@layer theme {
+	/* 1. details dock */
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card] {
+		background-color: rgb(30 30 46 / 0.66) !important;
+		background-image: none !important;
+		-webkit-backdrop-filter: var(--t24-frost) !important;
+		backdrop-filter: var(--t24-frost) !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card]::after {
+		--p82-a: #45475a;
+		--p82-b: #45475a;
+		background: linear-gradient(100deg, var(--p82-a), var(--p82-b)) !important;
+		transition: --p82-a 0.2s ease, --p82-b 0.2s ease !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card]:is(:hover, [data-audit-hover])::after {
+		--p82-a: #89b4fa;
+		--p82-b: #cba6f7;
+	}
+
+	/* 2. provider picker frame */
+	html body [data-slot="popover-popup"][data-slot="popover-popup"][data-slot="popover-popup"][data-slot="popover-popup"]:has([data-model-picker-content]) {
+		position: relative !important;
+		border: 2px solid #45475a !important;
+		background-color: rgb(30 30 46 / 0.66) !important;
+		background-image: none !important;
+		background-clip: padding-box !important;
+		-webkit-backdrop-filter: var(--t24-frost) !important;
+		backdrop-filter: var(--t24-frost) !important;
+	}
+	html body [data-slot="popover-popup"][data-slot="popover-popup"][data-slot="popover-popup"][data-slot="popover-popup"]:has([data-model-picker-content])::after {
+		--p82-a: #45475a;
+		--p82-b: #45475a;
+		content: "" !important;
+		display: block !important;
+		position: absolute !important;
+		inset: -2px !important;
+		z-index: 50 !important;
+		box-sizing: border-box !important;
+		padding: 0 !important;
+		border: 2px solid transparent !important;
+		border-radius: 12px !important;
+		background: linear-gradient(100deg, var(--p82-a), var(--p82-b)) border-box !important;
+		-webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
+		mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
+		-webkit-mask-composite: xor !important;
+		mask-composite: exclude !important;
+		pointer-events: none !important;
+		transition: --p82-a 0.2s ease, --p82-b 0.2s ease !important;
+	}
+	html body [data-slot="popover-popup"][data-slot="popover-popup"][data-slot="popover-popup"][data-slot="popover-popup"]:has([data-model-picker-content]):is(:hover, [data-audit-hover])::after {
+		--p82-a: #89b4fa;
+		--p82-b: #cba6f7;
+	}
+
+	/* 3. collapse button and details toggle */
+	html body :is(button[aria-label="Toggle main sidebar"], button[aria-label="Toggle thread details panel"])[aria-label][aria-label][aria-label][aria-label][aria-label] {
+		background-color: #181825 !important;
+		background-image: none !important;
+		opacity: 1 !important;
+		transition: background-color 0.2s ease !important;
+	}
+	html body :is(button[aria-label="Toggle main sidebar"], button[aria-label="Toggle thread details panel"])[aria-label][aria-label][aria-label][aria-label][aria-label]:is(:hover, :focus-visible, [data-popup-open], [data-audit-hover]) {
+		background-color: #313244 !important;
+	}
+}
