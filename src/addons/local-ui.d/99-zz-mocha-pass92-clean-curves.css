@@ -1,0 +1,40 @@
+/* Pass 92 (2026-12-04): clean corner curves on the right-panel dock.
+   Pass 79 drew the edge as a masked ::after ring laid over the card's own fill at the same
+   radius. Both edges blend on the curve, so the outer curve pixels came out darker than the
+   ring and the page behind (jagged look). Here the edge is a real 2px border painted with the
+   padding-box / border-box gradient trick, the same way the Warden button inside it is drawn.
+   The fill is solid Mocha base (it was 94% base already), so the costly backdrop blur and its
+   SVG filter go too. Rest edge #45475a, hover blue to mauve, same as before. */
+@layer theme {
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card] {
+		padding: 0 !important;
+		border: 2px solid transparent !important;
+		background: linear-gradient(#1e1e2e, #1e1e2e) padding-box, linear-gradient(100deg, var(--p79-a), var(--p79-b)) border-box !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card]:hover {
+		border: 2px solid transparent !important;
+	}
+	html body [data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card][data-thread-details-card]::after {
+		content: none !important;
+	}
+
+	/* Pull request row: T3 fixes the "#12 / checks / Resolve" line at 20px, but the action chip
+	   carries our 2px edge and is taller, so it rode up into the title line above. Let the
+	   line grow and give it room, never shrink the chip. */
+	html body div.flex.h-5.min-w-0.items-center.ps-9.text-xs {
+		height: auto !important;
+		min-height: 1.25rem !important;
+		margin-top: 6px !important;
+		padding-block: 1px !important;
+		overflow: visible !important;
+	}
+
+	/* Thread rows: the open, picked and hovered rows kept a lighter surface0 fill from pass 8
+	   (85-mocha-docks, 88% surface0). Every state now keeps the resting fill; only the 2px
+	   blue to mauve edge shows it. */
+	html body [data-slot="sidebar-inner"] [data-testid="sidebar-row-card"]:not(#p92):not(#p92):not(#p92):not(#p92):not(#p92):not(#p92):is(.bg-sidebar-row-active, .bg-sidebar-row-selected, [aria-current], :hover, :focus-visible, :focus-within, :active, [data-state="open"], [data-audit-hover]) {
+		background-color: rgb(17 17 27 / 0.42) !important;
+	}
+}

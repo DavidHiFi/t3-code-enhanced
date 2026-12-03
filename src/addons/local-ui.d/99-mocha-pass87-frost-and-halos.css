@@ -118,8 +118,9 @@
 	}
 
 	/* 5. The floating sidebar button sat above the dim layer and on the Settings window's corner.
-	      While a dialog is open it goes under the dim layer with the rest of the app. */
-	html body:has([data-slot="dialog-backdrop"]) div.fixed:has(> [data-slot="sidebar-trigger"]):not(#p87):not(#p87) {
+	      While a dialog is open it goes under the dim layer with the rest of the app. The open dialog is
+	      marked on <html> by 86-has-marks.js: body:has() here cost 58 ms on every chat change. */
+	html[data-t3l-dialog] body div.fixed:has(> [data-slot="sidebar-trigger"]):not(#p87):not(#p87) {
 		z-index: 40 !important;
 	}
 
