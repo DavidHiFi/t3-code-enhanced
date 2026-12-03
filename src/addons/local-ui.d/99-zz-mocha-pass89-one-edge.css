@@ -184,13 +184,16 @@
 		display: none !important;
 	}
 
-	/* ---- 1. Even, heavy tints: no blurred desktop blobs, no glass grain ---- */
+	/* ---- 1. Solid sidebar and chat: no blurred desktop blobs, no glass grain, no bands ----
+	   Any alpha here lets the blurred desktop through, and a dark tint squeezes its smooth shapes
+	   into a few colour steps that show as wavy seam lines (owner, 2026-12-03, at 0.9). Solid only;
+	   the window glass stays in the thin frame round the docks. */
 	html[data-window-material] body [data-slot="sidebar-inner"]:not(#p89):not(#p89) {
-		background-color: rgb(24 24 37 / 0.9) !important;
+		background-color: rgb(24 24 37) !important;
 		background-image: none !important;
 	}
 	html[data-window-material] body main[data-slot="sidebar-inset"]:not(#p89):not(#p89) {
-		background-color: rgb(30 30 46 / 0.9) !important;
+		background-color: rgb(30 30 46) !important;
 		background-image: none !important;
 	}
 	html body main[data-slot="sidebar-inset"] .chat-content-lane:not(#p89):not(#p89) {
