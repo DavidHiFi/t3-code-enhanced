@@ -1,0 +1,29 @@
+/* Pass 91 (2026-12-04). Owner, two items:
+   1. Blotches in the toast glass ("Input needed" toast): the frost under a toast is a heavy blur with
+      a see-through tint and nothing to break it up, so the dark fade stepped into blotches. Toasts now
+      carry the same fine grain the main panel uses (pass 24), which dots the steps away.
+   2. Hover glows cut off by a hard line: the next row or button painted over the bottom or side of
+      the glow. A hovered sidebar row and a hovered header layout button now sit above their
+      neighbours, so the glow fades out on its own.
+   Rollback: delete this file; the change is gone at the next T3 start. */
+
+@layer theme {
+	/* ---- 1. toast glass: fine grain over the frost ---- */
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass:not(#p91):not(#p91),
+	html body :is([data-slot="toast-viewport"] > .dropdown-glass, .dropdown-glass[data-slot="toast-popup"]).dropdown-glass.dropdown-glass.dropdown-glass.dropdown-glass:not(#p91):not(#p91):is(:hover, [data-p31f-hover]) {
+		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E") !important;
+		background-size: 256px 256px !important;
+		background-repeat: repeat !important;
+		background-clip: padding-box !important;
+		background-origin: padding-box !important;
+	}
+
+	/* ---- 2. hovered rows and buttons paint above their neighbours ---- */
+	html body [data-slot="sidebar-inner"] [class*="group/sidebar-row"]:not(#p91):not(#p91):is(:hover, :focus-visible, [data-p31b-hover]) {
+		z-index: 2 !important;
+	}
+	html body [data-panel-layout-controls] button:not(#p91):not(#p91):is(:hover, :focus-visible) {
+		position: relative !important;
+		z-index: 2 !important;
+	}
+}

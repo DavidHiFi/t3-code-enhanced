@@ -5,16 +5,18 @@
       composer and message cards keep their own docks on top.
    2. No breathing room: the right panel's rows (run context, editor, scripts, branch, pull request,
       git actions, repositories) sat edge to edge. Now 8px between every edged row.
-   3. Doubled frames: the back / forward / breadcrumb pill drew its own frame inside the header dock,
-      the sidebar's logo strip drew a ring inside the sidebar dock, and Lineage time chips drew a frame
-      inside their row. The outer dock owns the one edge in each case.
+   3. Doubled frames: Lineage time chips drew a frame inside their row; the row owns the edge.
+      (The breadcrumb pill and the sidebar logo strip keep their own frames: owner, 2026-12-04.)
    Rollback: delete this file; the change is gone at the next T3 start. */
 
 @layer theme {
 	/* ---- 1. Middle panel: the window glass, no fill of its own ---- */
 	html[data-window-material] body main[data-slot="sidebar-inset"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
 		background-color: transparent !important;
-		background-image: none !important;
+		/* no tint, but keep pass 24's fine grain: it breaks the frost into dots so it cannot band */
+		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E") !important;
+		background-size: 256px 256px !important;
+		background-repeat: repeat !important;
 	}
 
 	/* ---- 2. Right panel: 8px between edged rows ---- */
@@ -32,10 +34,7 @@
 
 	/* ---- 3. One edge per area ---- */
 	/* the back / forward / breadcrumb pill keeps its own frame (owner, 2026-12-04: removing it was wrong) */
-	/* sidebar logo strip: no ring inside the sidebar dock */
-	html body [data-slot="sidebar-inner"] div[class*="workspace-topbar-height"]:not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90)::after {
-		content: none !important;
-	}
+	/* the sidebar logo strip keeps its own ring (owner, 2026-12-04: removing it was wrong) */
 	/* Lineage: time chips are plain text inside their row */
 	html body [data-thread-relationships-panel] :is([data-slot="badge"], [class~="tabular-nums"]):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90):not(#p90) {
 		border-color: transparent !important;
