@@ -1,0 +1,74 @@
+/* Pass 86 (2026-12-03). Owner: the send button and the T3 icon in the top-left corner both had a
+   grey glow on hover that stopped in a hard visible edge.
+   1. Send button: pass 85 lost to an older galaxy-button hover rule from pass 31h whenever the
+      button was usable (text in the box). These rules use id-level weight so nothing older wins.
+      The glow is now three soft layers in blue and mauve that fade out gradually, and it slowly
+      drifts between blue and mauve while hovered. Replaces pass 85.
+   2. T3 icon: its glow was cut flat top and bottom by the title row, which hides anything past its
+      edge. The row and the bar above it now allow 16px of overflow, enough for the whole glow,
+      and the glow uses the same drift.
+   The drift animates two colour variables, because older rules set the glow with !important and
+   an animation cannot override those directly. Still when Windows animations are off.
+   Rollback: delete this file, restore pass 85 from git, reload T3. */
+
+@property --p86-a { syntax: "<color>"; inherits: false; initial-value: rgb(137 180 250 / 0); }
+@property --p86-b { syntax: "<color>"; inherits: false; initial-value: rgb(203 166 247 / 0); }
+
+@keyframes p86-drift {
+	0%, 100% { --p86-a: rgb(137 180 250); --p86-b: rgb(203 166 247); }
+	50%      { --p86-a: rgb(203 166 247); --p86-b: rgb(137 180 250); }
+}
+
+@layer theme {
+	/* 1. Send button */
+	html body button[aria-label="Submit message"]:not(#p86):not(#p86) {
+		box-shadow:
+			0 0 4px 0 rgb(from var(--p86-a) r g b / calc(alpha * 0.7)),
+			0 0 10px 1px rgb(from var(--p86-a) r g b / calc(alpha * 0.34)),
+			0 0 18px 2px rgb(from var(--p86-b) r g b / calc(alpha * 0.26)) !important;
+		filter: none !important;
+		outline: none !important;
+		transition: --p81-a 0.2s, --p81-b 0.2s, --p86-a 0.3s ease, --p86-b 0.3s ease, opacity 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+	}
+	html body button[aria-label="Submit message"]:not(#p86):not(#p86):not(:disabled):is(:hover, :focus-visible, [data-audit-hover]) {
+		--p86-a: rgb(137 180 250);
+		--p86-b: rgb(203 166 247);
+		transform: scale(1.06) !important;
+		animation: p86-drift 2.6s ease-in-out 0.3s infinite !important;
+	}
+	html body button[aria-label="Submit message"]:not(#p86):not(#p86):not(:disabled):active {
+		transform: scale(0.96) !important;
+	}
+
+	/* 2. T3 icon: room for the glow, then the glow itself */
+	html body [data-slot="sidebar-inner"] div:is(:has(> div > a[aria-label="T3 Code home"]), :has(> div > div > a[aria-label="T3 Code home"])):not(#p86) {
+		overflow: clip !important;
+		overflow-clip-margin: 16px !important;
+	}
+	/* The filter is set once, resting and hovered alike, so only the colour variables change. A
+	   filter transition (pass 56) restarted on every frame of the drift and froze the glow. */
+	html[data-t3-app-icon] body [data-slot="sidebar-inner"] a[aria-label="T3 Code home"][data-t3l-enh]:not(#p86) > img.t3l-brand-icon {
+		overflow: visible !important;
+		filter:
+			drop-shadow(0 1px 2px rgb(17 17 27 / 0.55))
+			drop-shadow(0 0 3px rgb(from var(--p86-a) r g b / calc(alpha * 0.9)))
+			drop-shadow(0 0 9px rgb(from var(--p86-b) r g b / calc(alpha * 0.55))) !important;
+		transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), --p86-a 0.3s ease, --p86-b 0.3s ease !important;
+	}
+	html[data-t3-app-icon] body [data-slot="sidebar-inner"] a[aria-label="T3 Code home"][data-t3l-enh]:not(#p86):is(:hover, :focus-visible, [data-audit-hover]) > img.t3l-brand-icon {
+		--p86-a: rgb(137 180 250);
+		--p86-b: rgb(203 166 247);
+		filter:
+			drop-shadow(0 1px 2px rgb(17 17 27 / 0.55))
+			drop-shadow(0 0 3px rgb(from var(--p86-a) r g b / calc(alpha * 0.9)))
+			drop-shadow(0 0 9px rgb(from var(--p86-b) r g b / calc(alpha * 0.55))) !important;
+		animation: p86-drift 2.6s ease-in-out 0.3s infinite !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html body button[aria-label="Submit message"]:not(#p86):not(#p86):not(:disabled):is(:hover, :focus-visible, [data-audit-hover]),
+		html[data-t3-app-icon] body [data-slot="sidebar-inner"] a[aria-label="T3 Code home"][data-t3l-enh]:not(#p86):is(:hover, :focus-visible, [data-audit-hover]) > img.t3l-brand-icon {
+			animation: none !important;
+		}
+	}
+}
