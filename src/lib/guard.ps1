@@ -20,8 +20,8 @@
 #      replaces the files, before the guard can patch them, so the running app
 #      loads stock code. After writing patches while T3 runs, the guard:
 #        - restarts T3 once, gracefully, when the running instance is the fresh
-#          post-update launch (command line has --updated, under RestartWindowSec
-#          old). Nobody has started work in it yet.
+#          post-update launch (under RestartWindowSec old, whether T3's updater or
+#          a keeper relaunched it). Nobody has started work in it yet.
 #        - otherwise, when only UI code changed, reloads the window by ending its
 #          renderer process after one minute without keyboard or mouse input. T3
 #          reloads the window within a second; the backend and agent runs keep going.
@@ -202,9 +202,12 @@ function Invoke-MakeLive {
     $script:needRestart = $false; $script:needReload = $false
     if ($NoLive) { Write-GuardLog 'LIVE' ("skipped (-NoLive): restart={0} reload={1}" -f $restart, $reload); return }
     $main = @(Get-T3Main) | Select-Object -First 1
-    if (-not $main -or $main.CreationDate -gt $script:writtenAt) { return }   # not running, or started after the write
+    if (-not $main) { Write-GuardLog 'LIVE' 'T3 not running; patches load at its next start'; return }
+    if ($main.CreationDate -gt $script:writtenAt) { Write-GuardLog 'LIVE' ("T3 (pid {0}) started after the write; patches already loaded" -f $main.ProcessId); return }
     $age = ((Get-Date) - $main.CreationDate).TotalSeconds
-    if ($main.CommandLine -match '--updated' -and $age -lt $RestartWindowSec) { Restart-T3 $main; return }
+    # a fresh launch after an update may come from T3's updater (--updated) or from a
+    # keeper that relaunched it; either way nobody has started work in it yet
+    if ($age -lt $RestartWindowSec) { Restart-T3 $main; return }
     if ($restart) { Write-GuardLog 'LIVE' 'title bar or backend patches written while T3 runs; they load at the next T3 start' }
     if ($reload) { Restart-T3Ui $main }
 }
