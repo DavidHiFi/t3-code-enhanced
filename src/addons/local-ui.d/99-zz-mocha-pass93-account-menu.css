@@ -1,0 +1,85 @@
+/* Pass 93 (2026-12-04): account menu and the dock under it.
+   Owner: "that whole flyout menu where it shows my account is completely unstyled" and "that
+   bottom dock is missing glassy blur material".
+   1. The sign-in library's account menu now matches T3's own menus (pass 72): solid mantle,
+      one 2px #45475a edge, 12px corners, no see-through blur. Its inner card (a lighter fill,
+      its own radius and shadow, 2px wider than the outer card so it poked past the edge) goes
+      clear. The "Secured by" strip loses its lighter fade and sits under a 1px divider.
+   2. Each menu row rests on its own 2px #45475a edge and hovers to the blue to mauve edge,
+      the fill never changes.
+   3. The Settings sidebar dock holding the account button had the blur but no tint, so it read
+      as a bare outline. It gets the same tint as every other sidebar dock.
+   Rollback: delete this file and reload T3. */
+
+/* ---------- 1. the menu card ---------- */
+html body .cl-userButtonPopoverCard.cl-userButtonPopoverCard:not(#p93):not(#p93):not(#p93) {
+	border: 2px solid #45475a !important;
+	border-radius: 12px !important;
+	background: #181825 padding-box !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	box-shadow: 0 16px 40px -16px rgb(17 17 27 / .92) !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverMain:not(#p93):not(#p93):not(#p93) {
+	width: auto !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverFooter:not(#p93):not(#p93):not(#p93) {
+	margin: 0 !important;
+	border: 0 !important;
+	border-top: 1px solid #45475a !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverActions:not(#p93):not(#p93):not(#p93) {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 6px !important;
+	border: 0 !important;
+	border-top: 1px solid #45475a !important;
+	padding: 10px 12px 12px !important;
+}
+
+/* ---------- 2. menu rows ---------- */
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverActionButton:not(#p93):not(#p93):not(#p93) {
+	min-height: 40px !important;
+	padding: 8px 12px !important;
+	gap: 12px !important;
+	margin: 0 !important;
+	border: 2px solid #45475a !important;
+	border-radius: 9px !important;
+	background: #181825 padding-box !important;
+	box-shadow: none !important;
+	outline: none !important;
+	color: #cdd6f4 !important;
+	transition: border-color .15s ease !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverActionButtonIconBox:not(#p93):not(#p93):not(#p93) {
+	flex: 0 0 auto !important;
+	width: 16px !important;
+	margin: 0 !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverFooter .cl-footerItem:not(#p93):not(#p93):not(#p93) {
+	padding-block: 12px !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverActionButton:not(#p93):not(#p93):not(#p93) svg {
+	color: #a6adc8 !important;
+}
+html body .cl-userButtonPopoverCard .cl-userButtonPopoverActionButton:not(#p93):not(#p93):not(#p93):is(:hover, :focus-visible, :active, [data-audit-hover]) {
+	border-color: transparent !important;
+	background:
+		linear-gradient(#181825, #181825) padding-box,
+		linear-gradient(100deg, #89b4fa, #cba6f7) border-box !important;
+}
+
+/* ---------- 3. the Settings sidebar dock under the account button ---------- */
+html body [data-slot="sidebar-footer"]:has(.cl-userButton-root):not(#p93):not(#p93):not(#p93) {
+	background-color: rgb(17 17 27 / .36) !important;
+}
