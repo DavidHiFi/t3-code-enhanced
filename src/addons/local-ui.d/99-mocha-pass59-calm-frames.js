@@ -16,7 +16,8 @@
 	};
 	document.addEventListener('animationstart', (e) => {
 		if (!SYNC.has(e.animationName) || !e.target.getAnimations) return;
-		for (const a of e.target.getAnimations()) line(a);
+		// subtree: the sidebar spinner now runs on a ::before box (speed pass, 2026-12-04).
+		for (const a of e.target.getAnimations({ subtree: true })) line(a);
 	}, true);
 	// The first rows can start before this file runs, or while the page is still loading and drawing
 	// nothing (no start event then), so catch those up a few times after load.

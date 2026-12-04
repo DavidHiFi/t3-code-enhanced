@@ -33,7 +33,12 @@ html [data-slot="combobox-popup"] div.relative[class*="border-b"][class*="pb-1.5
 	document.body.appendChild(caret);
 
 	let lastEd = null, lastKey = '', queued = false;
+	// Speed (2026-12-04): writes happen only on a real change. Re-setting the same class or style
+	// still fires every page watcher (the message box editor's own included) on each frame.
+	let shown = false;
 	const hide = () => {
+		if (!shown && !lastEd) return;
+		shown = false;
 		caret.style.display = 'none';
 		if (lastEd) lastEd.classList.remove(ON);
 		lastEd = null; lastKey = '';
@@ -105,9 +110,10 @@ html [data-slot="combobox-popup"] div.relative[class*="border-b"][class*="pb-1.5
 			caret.style.animation = 'none'; void caret.offsetWidth; caret.style.animation = '';
 			lastKey = key;
 		}
-		caret.style.display = 'block';
+		if (!shown) { shown = true; caret.style.display = 'block'; }
 		if (lastEd && lastEd !== el) lastEd.classList.remove(ON);
-		el.classList.add(ON); lastEd = el;
+		if (!el.classList.contains(ON)) el.classList.add(ON);
+		lastEd = el;
 	}
 
 	function update() {
@@ -152,9 +158,17 @@ html [data-slot="combobox-popup"] div.relative[class*="border-b"][class*="pb-1.5
 		draw(ed, left, top, h);
 	}
 	const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-	for (const ev of ['selectionchange', 'selectstart', 'focusin', 'focusout', 'input', 'keydown', 'keyup', 'pointerup', 'transitionend'])
+	// Scrolls and finished transitions happen all over the page (a streaming chat scrolls every
+	// frame); they can only move a caret that is drawn or about to be, so skip them otherwise.
+	const typing = () => {
+		const act = document.activeElement;
+		return !!act && !!act.matches && (act.matches(window.__t3gcInputs) || !!act.closest(EDITOR));
+	};
+	const queueSoft = () => { if (shown || typing()) queue(); };
+	for (const ev of ['selectionchange', 'selectstart', 'focusin', 'focusout', 'input', 'keydown', 'keyup', 'pointerup'])
 		document.addEventListener(ev, queue, true);
-	window.addEventListener('scroll', queue, { capture: true, passive: true });
+	document.addEventListener('transitionend', queueSoft, true);
+	window.addEventListener('scroll', queueSoft, { capture: true, passive: true });
 	window.addEventListener('resize', queue);
 	window.addEventListener('blur', queue);
 	window.addEventListener('focus', queue);

@@ -1,0 +1,39 @@
+/* Speed (2026-12-04): the sidebar "Working" spinner draws on a plain box, same look.
+   Chromium can only hand a spin to the graphics card when it sits on an ordinary box. On the
+   svg icon every turn ran on the page itself, about half a core with ten threads working.
+   Sidebar rows only: the icon is hidden and its parent's first box takes the same ring, size,
+   dashes, colours, 1 s turn and 33 steps (pass 31h and pass 59). The composer and status line
+   spinners (one at a time) stay as they were.
+   Rollback: delete this file and reload T3. */
+html span.text-info-foreground > svg.lucide-circle-dashed.lucide-circle-dashed:first-child {
+	display: none !important;
+	animation: none !important;
+	will-change: auto !important;
+}
+html span.text-info-foreground:has(> svg.lucide-circle-dashed:first-child)::before {
+	content: "";
+	display: block;
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	background: conic-gradient(from 0deg, #89b4fa, #cba6f7 50%, #89b4fa);
+	border-radius: 50%;
+	-webkit-mask-image:
+		repeating-conic-gradient(from -15deg, #000 0deg 29.5deg, transparent 30.5deg 44.5deg, #000 45deg),
+		radial-gradient(closest-side, transparent 73.5%, #000 75.5% 90.5%, transparent 92.5%);
+	-webkit-mask-composite: source-in;
+	mask-image:
+		repeating-conic-gradient(from -15deg, #000 0deg 29.5deg, transparent 30.5deg 44.5deg, #000 45deg),
+		radial-gradient(closest-side, transparent 73.5%, #000 75.5% 90.5%, transparent 92.5%);
+	mask-composite: intersect;
+	transform-origin: 50% 50%;
+	animation: p31h-spin 1s steps(33, end) infinite;
+	will-change: transform;
+	pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	html span.text-info-foreground:has(> svg.lucide-circle-dashed:first-child)::before {
+		animation-duration: 3s;
+		animation-timing-function: steps(99, end);
+	}
+}
