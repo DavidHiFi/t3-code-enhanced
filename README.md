@@ -1,93 +1,69 @@
 <div align="center">
 
-<img src="docs/images/preview.png" alt="T3 Code Enhanced on Windows: the T3 Code Enhanced updates card in Settings next to the Catppuccin Mocha model picker, with the provider rail, model list and Reasoning list in their own panels, and the App icon picker with Riced and Original" width="100%">
-
 # T3 Code Enhanced
 
 **A Catppuccin Mocha theme and a set of patches for T3 Code on Windows, with its own updater.**
 
-Install it once. It keeps itself up to date and puts its patches back after every T3 Code update.
+<h6>
+  <a href="#install">Install</a>
+  ·
+  <a href="#features">Features</a>
+  ·
+  <a href="https://discord.gg/PETWgTfS9x">Discord</a>
+  ·
+  <a href="https://github.com/DavidHiFi/t3-code-enhanced/releases">Releases</a>
+</h6>
 
-<a href="https://github.com/DavidHiFi/t3-code-enhanced/releases/latest">
-<img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20DOWNLOAD%20LATEST%20RELEASE-2EA043?style=for-the-badge&labelColor=161B22" alt="Download the latest release" height="42">
-</a>
-<a href="https://discord.gg/PETWgTfS9x">
-<img src="https://img.shields.io/badge/JOIN%20THE%20DISCORD-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=161B22" alt="Join the Discord server" height="42">
-</a>
+<img src="https://raw.githubusercontent.com/DavidHiFi/.github/main/assets/mocha-bar.svg" width="100%" height="6" alt="">
 
 <br><br>
 
-<img src="https://img.shields.io/github/v/release/DavidHiFi/t3-code-enhanced?style=flat-square&label=version&color=8957E5&labelColor=161B22" alt="Latest version">
-<img src="https://img.shields.io/github/downloads/DavidHiFi/t3-code-enhanced/total?style=flat-square&label=downloads&color=1F6FEB&labelColor=161B22" alt="Total downloads">
-<img src="https://img.shields.io/badge/platform-Windows-DB6D28?style=flat-square&labelColor=161B22" alt="Platform: Windows">
-<a href="https://github.com/DavidHiFi/t3-code-enhanced/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal%20%2B%20SHA--256-394EFF?style=flat-square&logo=virustotal&logoColor=white&labelColor=161B22" alt="Every release file is scanned on VirusTotal and listed with its SHA-256 checksum"></a>
+<a href="https://github.com/DavidHiFi/t3-code-enhanced/stargazers"><img src="https://img.shields.io/github/stars/DavidHiFi/t3-code-enhanced?style=for-the-badge&label=stars&colorA=313244&colorB=b4befe&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjM1LjI0LDg0LjM4bC0yOC4wNiwyMy42OCw4LjU2LDM1LjM5YTEzLjM0LDEzLjM0LDAsMCwxLTUuMDksMTMuOTEsMTMuNTQwLDEzLjU0MCwwLDAsMS0xNSwuNjlMMTY0LDEzOWwtMzEuNjUsMTkuMDZhMTMuNTEsMTMuNTEsMCwwLDEtMTUtLjY5LDEzLjMyLDEzLjMyMCwwLDAsMS01LjEtMTMuOTFsOC41Ni0zNS4zOUw5Mi43Niw4NC4zOGExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LTIzLjU4bDM2Ljk0LTIuOTIwLDE0LjIxLTMzLjY2YTEzLjUxLDEzLjUxLDAsMCwxLDI0Ljg2LDBsMTQuMjEsMzMuNjYsMzYuOTQsMi45MmExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LDIzLjU4Wk04OC4xMSwxMTEuODlhOCw4LDAsMCwwLTExLjMyLDBMMTguMzQsMTcwLjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1OC40NS01OC40NUE4LDgsMCwwLDAsODguMTEsMTExLjg5Wm0tLjUsNjEuMTlMMzQuMzQsMjI2LjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1My4yNi01My4yN2E4LDgsMCwwLDAtMTEuMzEtMTEuMzFabTczLTEtNTQuMjksNTQuMjhhOCw4LDAsMCwwLDExLjMyLDExLjMyMGw1NC4yOC01NC4yOGE4LDgsMCwwLDAtMTEuMzEtMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="GitHub stars"></a>
+<a href="https://github.com/DavidHiFi/t3-code-enhanced/releases/latest"><img src="https://img.shields.io/github/v/release/DavidHiFi/t3-code-enhanced?style=for-the-badge&label=release&colorA=313244&colorB=a6e3a1&logo=github&logoColor=cdd6f4" alt="Latest release"></a>
+<a href="https://github.com/DavidHiFi/t3-code-enhanced/releases"><img src="https://img.shields.io/github/downloads/DavidHiFi/t3-code-enhanced/total?style=for-the-badge&label=downloads&colorA=313244&colorB=89b4fa&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjI0LDE0NHY2NGE4LDgsMCwwLDEtOCw4SDQwYTgsOCwwLDAsMS04LThWMTQ0YTgsOCwwLDAsMSwxNiwwdjU2SDIwOFYxNDRhOCw4LDAsMCwxLDE2LDBabS0xMDEuNjYsNS42NmE4LDgsMCwwLDAsMTEuMzIsMGw0MC00MGE4LDgsMCwwLDAtMTEuMzItMTEuMzJMMTM2LDEyNC42OVYzMmE4LDgsMCwwLDAtMTYsMHY5Mi42OUw5My42Niw5OC4zNGE4LDgsMCwwLDAtMTEuMzIsMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="Total downloads"></a>
+<br>
+<a href="https://discord.gg/PETWgTfS9x"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FPETWgTfS9x%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&suffix=%20online&label=chat&style=for-the-badge&colorA=313244&color=cba6f7&logo=discord&logoColor=cdd6f4" alt="People online in the Discord server"></a>
+<img src="https://img.shields.io/badge/platform-Windows-fab387?style=for-the-badge&colorA=313244&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0NERDZGNCIgZD0iTTMgM2g4LjV2OC41SDN6TTEyLjUgM0gyMXY4LjVoLTguNXpNMyAxMi41aDguNVYyMUgzek0xMi41IDEyLjVIMjFWMjFoLTguNXoiLz48L3N2Zz4=" alt="Platform: Windows">
+<a href="https://github.com/DavidHiFi/t3-code-enhanced/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal-94e2d5?style=for-the-badge&colorA=313244&logo=virustotal&logoColor=cdd6f4" alt="Every release file is scanned on VirusTotal and listed with its SHA-256 checksum"></a>
+
+<br><br>
+
+<p>A Mocha theme and a set of patches for T3 Code on Windows, with its own updater. Install it once: it keeps itself up to date and puts its patches back after every T3 Code update.</p>
+
+<a href="https://github.com/DavidHiFi/t3-code-enhanced/releases/latest"><img src="https://img.shields.io/badge/download-latest%20release-a6e3a1?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="Download the latest release" height="40"></a>
+<a href="https://discord.gg/PETWgTfS9x"><img src="https://img.shields.io/badge/join%20the%20discord-Davey%20Jones'%20Locker-b4befe?style=for-the-badge&colorA=313244&logo=discord&logoColor=cdd6f4" alt="Join the Discord server" height="40"></a>
+
+<br><br>
+
+<img src="docs/images/preview.png" alt="T3 Code Enhanced on Windows: the updates card in Settings next to the Mocha model picker, with the provider rail, model list and Reasoning list in their own panels" width="100%">
 
 </div>
 
----
-
-## Installation
+## Install
 
 1. Install [T3 Code](https://github.com/pingdotgg/t3code) for your Windows user. Nightly and Beta both work.
-2. Download `T3-Code-Enhanced-v2.1.14.zip` from the [latest release](https://github.com/DavidHiFi/t3-code-enhanced/releases/latest) and unzip it anywhere.
+2. Download `T3-Code-Enhanced-<version>.zip` from the latest release and unzip it anywhere.
 3. Double-click `install.cmd`. If PowerShell 7 is missing, it offers to install it with winget first.
 4. Restart T3 Code.
 
-That's the last time you need the zip. New releases show up as a button in T3 Code and install themselves (see [Updates](#updates)). To remove everything, run `uninstall.cmd`; your `~/.t3/local-patches.json` and your own `local-ui.css` stay.
+That is the last time you need the zip: new releases show up as a button in T3 Code and install themselves. To remove everything, run `uninstall.cmd`. Your `~/.t3/local-patches.json` and your own `local-ui.css` stay.
 
 ## Features
 
-### Look
-
-- **Catppuccin Mocha theme:** Mocha colours across the whole app, with blue and mauve accents. T3's System appearance opens dark even when Windows is in light mode; pick Light in T3's settings to keep it light.
-- **Frosted surfaces:** the chat box, menus, tooltips and dialogs blur what's behind them, so text never shows through.
-- **Mocha text selection:** selected text gets a soft Mocha blue highlight everywhere, reply cards included.
-- **Hover frames:** rows, cards, buttons, menus and settings controls get a thin blue to mauve frame on hover and a grey edge at rest.
-- **Model picker panels:** the provider rail, the model list and the Reasoning list each sit in their own panel.
-- **Windows 11 backdrop:** acrylic, mica or tabbed material behind the window. `windhawk` hands the backdrop to a Translucent Windows rule instead.
-- **Frosted right-click menus:** drawn in the page as glass panels instead of native Windows menus.
-- **Galaxy accents:** star-field artwork in the sidebar header and on the send button.
-- **App icon:** pick Riced (a Mocha T3 icon) or Original in Settings > Appearance. It changes the window, the taskbar, Start, desktop shortcuts and the sidebar corner. The program file itself switches the next time T3 Code closes.
-- **Clean sidebar corner:** the top-left corner shows only the app icon, with a soft glow on hover that is never cut off.
-- **Working colour:** pick the colour of the sidebar's Working spinner, label and timer. Defaults to Mocha blue `#89b4fa`.
-
-### Updates
-
-- **Enhanced update button:** a second button beside T3's own update button in the sidebar footer. Click it to check for a new release. When one is out it installs it, then asks you to reload or restart.
-- **Settings card:** Settings > About has a "T3 Code Enhanced updates" card under T3's own update settings, with switches for checking and installing automatically, how often to check (every hour, every 6 hours or once a day), a Check now button and the last result.
-- **Checked downloads:** each release zip is matched against its SHA-256 file before anything runs, then that release's installer runs hidden.
-
-### Browser and window
-
-- **Web page theme:** Dark, Light or System as the default for pages in T3's built-in browser.
-- **Version badge:** the app version after the Nightly or Beta label in the sidebar header.
-- **Native title bar:** the Windows title bar instead of T3's drawn one. Off by default.
-
-### Behavior
-
-- **No terminal for scripts:** running a project script never opens the bottom terminal, and closing the right panel never floats the preview.
-- **Longer RPC budget:** slow backend calls get 60 seconds instead of 15, so long operations don't abort.
-- **One button per script:** project scripts show as separate buttons, with an arrow that runs them all.
-- **Seconds on sidebar timers:** `Working 23m 27s` in the sidebar, like the open thread shows. Helper agents in the Lineage list get seconds too.
-- **Every account in the Limits popover:** usage for every account T3 can read for that provider, including each CLIProxyAPI account. Name rows with `"accountNames": { "you@example.com": "Max" }` in the config.
-- **OpenCode budget (opt-in):** a longer start-up budget for OpenCode. Off by default. T3 now sets two of the three budgets itself, so the patch covers the one that is left.
-
-### Upkeep
-
-- **Local add-ons card:** the switches above live in Settings > Appearance and write to `~/.t3/local-patches.json`.
-- **Guard task:** `T3CodeEnhanced-Guard` re-applies every patch seconds after a T3 Code update. It never closes a window you're working in.
-- **Careful patches:** each edit keeps the patched file the same size and checks syntax after writing. If a T3 build changes shape, that one patch is skipped and reported; the rest still apply.
-
-## Notes
-
-> [!NOTE]
-> **Speed.** Version 2.0 rewrote the theme rules that made T3 Code sluggish. Adding a chat message used to cost about 90 ms of style work with the theme on; it now costs under 2 ms.
+- Catppuccin Mocha across the whole app, with blue and mauve accents.
+- Frosted chat box, menus, tooltips and dialogs, so text never shows through.
+- A grey edge at rest, and a blue to mauve frame on hover.
+- The provider rail, model list and Reasoning list each sit in their own panel.
+- An Enhanced update button and a Settings card with auto-check and auto-install switches.
+- Every release zip is checked against its SHA-256 before anything runs.
+- Project scripts get one button each and never open the bottom terminal.
+- A guard task re-applies every patch seconds after a T3 Code update.
 
 > [!IMPORTANT]
-> **Tested builds.** Checked against T3 Code `0.1.12-nightly.20261122.5071`, where every patch applies. On any build with changed internals, the affected patch is skipped and reported, and the rest still apply.
+> Checked against T3 Code `0.1.12-nightly.20261122.5071`, where every patch applies. On a build with changed internals the affected patch is skipped and reported, and the rest still apply.
 
 > [!WARNING]
-> **This modifies installed files.** The patchers rewrite `app.asar` and `server.asar` in T3 Code's install folder, and the Riced app icon is written into `T3 Code.exe` after T3 closes. The originals are backed up to `%LOCALAPPDATA%\T3CodeEnhanced\backups`, and `uninstall.cmd` puts them back byte for byte, original icon included. Some antivirus software flags asar edits.
+> This modifies installed files: the patchers rewrite `app.asar` and `server.asar`, and the Riced icon is written into `T3 Code.exe` after T3 closes. The originals are backed up in `%LOCALAPPDATA%\T3CodeEnhanced\backups`, and `uninstall.cmd` puts them back byte for byte. Some antivirus software flags asar edits.
 
 <details>
 <summary><b>Settings file and installer options</b></summary>
@@ -111,11 +87,11 @@ Everything lives in `~/.t3/local-patches.json`. The updater reads its part from 
 </details>
 
 <details>
-<summary><b>Building from source</b></summary>
+<summary><b>Build from source</b></summary>
 
 <br>
 
-Requirements: PowerShell 7 and Node.js (for the syntax checks). The `upstream/` submodule is pinned to the T3 Code source these patches were checked against.
+Requirements: PowerShell 7 and Node.js for the syntax checks. The `upstream/` submodule is pinned to the T3 Code source these patches were checked against.
 
 ```
 git clone --recurse-submodules https://github.com/DavidHiFi/t3-code-enhanced.git
@@ -134,11 +110,9 @@ pwsh -File src/lib/patch-server-asar.ps1 -Revert -AsarPath C:\temp\server.asar -
 
 ## Contributing
 
-Bug reports help most when they include your T3 Code version, the guard log (`%LOCALAPPDATA%\T3CodeEnhanced\guard.log`) and the installer output.
+Bug reports help most when they include your T3 Code version, the guard log from `%LOCALAPPDATA%\T3CodeEnhanced\guard.log`, and the installer output.
 
-<a href="CONTRIBUTING.md">
-<img src="https://img.shields.io/badge/%F0%9F%A4%9D%20HOW%20TO%20CONTRIBUTE-8957E5?style=for-the-badge&labelColor=161B22" alt="How to contribute" height="36">
-</a>
+<a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/how%20to%20contribute-f5c2e7?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="How to contribute" height="32"></a>
 
 ## Star history
 
@@ -181,11 +155,14 @@ Built on [T3 Code](https://github.com/pingdotgg/t3code), with [PowerShell 7](htt
 
 ## Disclaimers
 
-I build this with AI coding agents: Claude Code (Claude Opus, Sonnet and Haiku) and DeepSeek wrote most of the code. Every change was checked on a real T3 Code install before release.
-
-The updater is the only part that goes online. It asks GitHub for the latest release of this repo when T3 Code starts and on the schedule you pick, and downloads the zip when you install one. Turn off "Check for updates automatically" in Settings > About to stop that. Nothing else is sent anywhere.
+I build this with AI coding agents (Claude Code), checking every change on a real T3 Code install. The updater is the only part that goes online: it reads GitHub for the latest release and downloads the zip you install. Turn off automatic checks in Settings > About, and nothing else is sent anywhere.
 
 <div align="center">
+
 <br>
-<sub>Not affiliated with pingdotgg. Requires T3 Code (Windows).</sub>
+
+<img src="https://raw.githubusercontent.com/DavidHiFi/.github/main/assets/mocha-bar.svg" width="100%" height="6" alt="">
+
+<sub>Made by <a href="https://github.com/DavidHiFi">DavidHiFi</a> · <a href="LICENSE">MIT</a> · Not affiliated with pingdotgg. Needs T3 Code on Windows.</sub>
+
 </div>
